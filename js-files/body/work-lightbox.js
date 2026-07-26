@@ -9,16 +9,37 @@ export function initWorkLightbox() {
     <button class="lightbox__close" type="button" aria-label="Закрыть">×</button>
     <div class="lightbox__scroll">
       <img class="lightbox__image" alt="" />
+      <div class="lightbox__end">
+        <p class="lightbox__end-text" data-i18n="lightbox.endText">
+          want to click through it yourself?
+        </p>
+        <a
+          class="lightbox__live"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="lightbox.live"
+          >open the live site →</a
+        >
+      </div>
     </div>
   `;
   document.body.appendChild(overlay);
 
   const image = overlay.querySelector('.lightbox__image');
   const scroll = overlay.querySelector('.lightbox__scroll');
+  const end = overlay.querySelector('.lightbox__end');
+  const live = overlay.querySelector('.lightbox__live');
 
-  const open = (src, alt) => {
+  const open = (src, alt, liveUrl) => {
     image.src = src;
     image.alt = alt;
+    if (liveUrl) {
+      live.href = liveUrl;
+      end.hidden = false;
+    } else {
+      end.hidden = true;
+    }
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lightbox-open');
@@ -35,7 +56,11 @@ export function initWorkLightbox() {
     card.addEventListener('click', (event) => {
       event.preventDefault();
       const name = card.querySelector('.work__name');
-      open(card.getAttribute('data-full'), name ? name.textContent.trim() : '');
+      open(
+        card.getAttribute('data-full'),
+        name ? name.textContent.trim() : '',
+        card.getAttribute('data-live')
+      );
     });
   });
 

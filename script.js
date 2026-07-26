@@ -12,9 +12,9 @@ import { initLanguage } from './js-files/i18n/i18n.js';
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('header').classList.add('show');
 
+  initWorkLightbox();
   initLanguage();
   initScrollReveal();
-  initWorkLightbox();
   initContactForm();
 
   const left = document.querySelector('.skills__approach');

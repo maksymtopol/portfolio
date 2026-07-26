@@ -20,10 +20,15 @@ export const translations = {
 
     'latest.title': 'latest work',
     'latest.more': 'view all →',
-    'latest.proj1.cat': 'Landing page',
+    'latest.proj1.cat': 'Multipage site',
     'latest.proj1.name': 'Kropp Fitness',
     'latest.proj2.cat': 'Magazine theme',
     'latest.proj2.name': 'Henrik magazine',
+    'latest.proj3.cat': 'Online store',
+    'latest.proj3.name': 'Early Birds coffee',
+
+    'lightbox.endText': 'want to click through it yourself?',
+    'lightbox.live': 'open the live site →',
 
     'footer.top': 'back to top ↑',
     'footer.copy': '© {year} Maksym Topol - built from scratch.',
@@ -125,14 +130,18 @@ export const translations = {
       "A few projects - and one story about a website I didn't build.",
     'portfolio.groupTitle': 'recent things',
     'portfolio.groupTitle2': 'one honest story',
-    'portfolio.p1.cat': 'Landing page',
+    'portfolio.p1.cat': 'Multipage site',
     'portfolio.p1.name': 'Kropp Fitness',
     'portfolio.p1.desc':
-      'Dark fitness landing - pixel-perfect build from the design, responsive and semantic.',
+      'Dark fitness site with several pages - pixel-perfect build from the design, responsive down to mobile.',
     'portfolio.p2.cat': 'Magazine theme',
     'portfolio.p2.name': 'Henrik magazine',
     'portfolio.p2.desc':
-      'Complex editorial magazine layout - grid and typography (desktop).',
+      'Complex editorial magazine layout - grid, typography and a full mobile version.',
+    'portfolio.p3.cat': 'Online store',
+    'portfolio.p3.name': 'Early Birds coffee',
+    'portfolio.p3.desc':
+      'Coffee shop with a full storefront - product cards, booking form and blog.',
     'portfolio.case.cat': 'Case study',
     'portfolio.case.name': 'Why I told a client not to build a website',
     'portfolio.case.desc':
@@ -180,10 +189,15 @@ export const translations = {
 
     'latest.title': 'derniers travaux',
     'latest.more': 'tout voir →',
-    'latest.proj1.cat': "Page d'accueil",
+    'latest.proj1.cat': 'Site multipage',
     'latest.proj1.name': 'Kropp Fitness',
     'latest.proj2.cat': 'Thème magazine',
     'latest.proj2.name': 'Magazine Henrik',
+    'latest.proj3.cat': 'Boutique en ligne',
+    'latest.proj3.name': 'Café Early Birds',
+
+    'lightbox.endText': 'envie de le parcourir vous-même ?',
+    'lightbox.live': 'ouvrir le site en ligne →',
 
     'footer.top': 'retour en haut ↑',
     'footer.copy': '© {year} Maksym Topol - fait à la main.',
@@ -285,14 +299,18 @@ export const translations = {
       "Quelques projets - et l'histoire d'un site que je n'ai pas construit.",
     'portfolio.groupTitle': 'récemment',
     'portfolio.groupTitle2': 'une histoire honnête',
-    'portfolio.p1.cat': "Page d'accueil",
+    'portfolio.p1.cat': 'Site multipage',
     'portfolio.p1.name': 'Kropp Fitness',
     'portfolio.p1.desc':
-      'Landing fitness sombre - intégration pixel-perfect du design, responsive et sémantique.',
+      'Site fitness sombre en plusieurs pages - intégration pixel-perfect du design, responsive jusqu\'au mobile.',
     'portfolio.p2.cat': 'Thème magazine',
     'portfolio.p2.name': 'Magazine Henrik',
     'portfolio.p2.desc':
-      'Mise en page magazine complexe - grille éditoriale et typographie (desktop).',
+      'Mise en page magazine complexe - grille éditoriale, typographie et version mobile complète.',
+    'portfolio.p3.cat': 'Boutique en ligne',
+    'portfolio.p3.name': 'Café Early Birds',
+    'portfolio.p3.desc':
+      'Café avec une vraie boutique - fiches produits, réservation et blog.',
     'portfolio.case.cat': 'Étude de cas',
     'portfolio.case.name': "Pourquoi j'ai déconseillé un site à une cliente",
     'portfolio.case.desc':
@@ -340,10 +358,15 @@ export const translations = {
 
     'latest.title': 'останні роботи',
     'latest.more': 'усі роботи →',
-    'latest.proj1.cat': 'Лендинг',
+    'latest.proj1.cat': 'Багатосторінковий',
     'latest.proj1.name': 'Kropp Fitness',
     'latest.proj2.cat': 'Журнал',
     'latest.proj2.name': 'Журнал Henrik',
+    'latest.proj3.cat': 'Інтернет-магазин',
+    'latest.proj3.name': 'Кав\'ярня Early Birds',
+
+    'lightbox.endText': 'хочете поклікати самі?',
+    'lightbox.live': 'відкрити живий сайт →',
 
     'footer.top': 'нагору ↑',
     'footer.copy': '© {year} Максим Топол - зроблено вручну.',
@@ -445,14 +468,18 @@ export const translations = {
       'Кілька проєктів - і одна історія про сайт, якого я не зробив.',
     'portfolio.groupTitle': 'останнє',
     'portfolio.groupTitle2': 'одна чесна історія',
-    'portfolio.p1.cat': 'Лендинг',
+    'portfolio.p1.cat': 'Багатосторінковий',
     'portfolio.p1.name': 'Kropp Fitness',
     'portfolio.p1.desc':
-      'Темний фітнес-лендинг - попіксельна верстка за дизайном, адаптив і семантика.',
+      'Темний фітнес-сайт на кілька сторінок - попіксельна верстка за дизайном, адаптив аж до мобільної.',
     'portfolio.p2.cat': 'Журнал',
     'portfolio.p2.name': 'Журнал Henrik',
     'portfolio.p2.desc':
-      'Складна журнальна верстка: редакторська сітка й типографіка (десктоп).',
+      'Складна журнальна верстка: редакторська сітка, типографіка й повноцінна мобільна версія.',
+    'portfolio.p3.cat': 'Інтернет-магазин',
+    'portfolio.p3.name': 'Кав\'ярня Early Birds',
+    'portfolio.p3.desc':
+      'Кав\'ярня з повноцінним магазином - картки товарів, бронювання столика й блог.',
     'portfolio.case.cat': 'Кейс',
     'portfolio.case.name': 'Чому я порадив клієнтці не робити сайт',
     'portfolio.case.desc':
@@ -500,10 +527,15 @@ export const translations = {
 
     'latest.title': 'последние работы',
     'latest.more': 'все работы →',
-    'latest.proj1.cat': 'Лендинг',
+    'latest.proj1.cat': 'Многостраничник',
     'latest.proj1.name': 'Kropp Fitness',
     'latest.proj2.cat': 'Журнал',
     'latest.proj2.name': 'Журнал Henrik',
+    'latest.proj3.cat': 'Интернет-магазин',
+    'latest.proj3.name': 'Кофейня Early Birds',
+
+    'lightbox.endText': 'хотите покликать сами?',
+    'lightbox.live': 'открыть живой сайт →',
 
     'footer.top': 'наверх ↑',
     'footer.copy': '© {year} Максим Топол - сделано вручную.',
@@ -605,14 +637,18 @@ export const translations = {
       'Несколько проектов - и одна история о сайте, который я не стал делать.',
     'portfolio.groupTitle': 'последнее',
     'portfolio.groupTitle2': 'одна честная история',
-    'portfolio.p1.cat': 'Лендинг',
+    'portfolio.p1.cat': 'Многостраничник',
     'portfolio.p1.name': 'Kropp Fitness',
     'portfolio.p1.desc':
-      'Тёмный фитнес-лендинг - попиксельная вёрстка по дизайну, адаптив и семантика.',
+      'Тёмный фитнес-сайт на несколько страниц - попиксельная вёрстка по дизайну, адаптив вплоть до мобильной.',
     'portfolio.p2.cat': 'Журнал',
     'portfolio.p2.name': 'Журнал Henrik',
     'portfolio.p2.desc':
-      'Сложная журнальная вёрстка: редакторская сетка и типографика (десктоп).',
+      'Сложная журнальная вёрстка: редакторская сетка, типографика и полноценная мобильная версия.',
+    'portfolio.p3.cat': 'Интернет-магазин',
+    'portfolio.p3.name': 'Кофейня Early Birds',
+    'portfolio.p3.desc':
+      'Кофейня с полноценным магазином - карточки товаров, бронь столика и блог.',
     'portfolio.case.cat': 'Кейс',
     'portfolio.case.name': 'Почему я посоветовал клиентке не делать сайт',
     'portfolio.case.desc':
