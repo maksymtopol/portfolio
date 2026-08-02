@@ -41,6 +41,12 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <link rel="alternate" hreflang="en" href="https://maksymtopol.com/" />
+    <link rel="alternate" hreflang="fr" href="https://maksymtopol.com/fr/" />
+    <link rel="alternate" hreflang="uk" href="https://maksymtopol.com/ua/" />
+    <link rel="alternate" hreflang="ru" href="https://maksymtopol.com/ru/" />
+    <link rel="alternate" hreflang="x-default" href="https://maksymtopol.com/" />
+
     <link rel="stylesheet" href="style.css" />
     <link rel="modulepreload" href="js-files/header/switch-header.js" />
     <link rel="modulepreload" href="js-files/header/language-dropdown-list.js" />
@@ -54,14 +60,47 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Maksym Topol",
-        "jobTitle": "Frontend Developer",
-        "url": "https://maksymtopol.com/",
-        "email": "mailto:maksym.prof@gmail.com",
-        "sameAs": [
-          "https://github.com/maksymtopol",
-          "https://t.me/maksymtopol"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://maksymtopol.com/#person",
+            "name": "Maksym Topol",
+            "alternateName": ["Максим Топол", "Максим Тополь", "Maxim Topol"],
+            "jobTitle": "Frontend Developer",
+            "url": "https://maksymtopol.com/",
+            "email": "mailto:maksym.prof@gmail.com",
+            "knowsLanguage": ["en", "uk", "ru", "fr"],
+            "knowsAbout": [
+              "Frontend development",
+              "HTML",
+              "CSS",
+              "JavaScript",
+              "Web performance",
+              "Web accessibility"
+            ],
+            "sameAs": [
+              "https://github.com/maksymtopol",
+              "https://t.me/maksymtopol"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://maksymtopol.com/#website",
+            "url": "https://maksymtopol.com/",
+            "name": "Maksym Topol",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://maksymtopol.com/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://maksymtopol.com/#webpage",
+            "url": "https://maksymtopol.com/",
+            "name": "Maksym Topol - frontend developer",
+            "description": "Frontend developer who starts with your business problem, not the design. Websites for small businesses - and honest advice when you don’t need one.",
+            "isPartOf": { "@id": "https://maksymtopol.com/#website" },
+            "about": { "@id": "https://maksymtopol.com/#person" },
+            "inLanguage": "en"
+          }
         ]
       }
     </script>
@@ -149,13 +188,13 @@
                 EN
               </li>
               <li class="language__block-content-item" data-lang="fr">
-                <a href="#" class="language__block-content-link">FR</a>
+                <a href="/fr/" class="language__block-content-link" hreflang="fr">FR</a>
               </li>
               <li class="language__block-content-item" data-lang="ua">
-                <a href="#" class="language__block-content-link">UA</a>
+                <a href="/ua/" class="language__block-content-link" hreflang="uk">UA</a>
               </li>
               <li class="language__block-content-item" data-lang="ru">
-                <a href="#" class="language__block-content-link">RU</a>
+                <a href="/ru/" class="language__block-content-link" hreflang="ru">RU</a>
               </li>
             </ul>
           </div>

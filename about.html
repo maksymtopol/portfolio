@@ -41,6 +41,12 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <link rel="alternate" hreflang="en" href="https://maksymtopol.com/about.html" />
+    <link rel="alternate" hreflang="fr" href="https://maksymtopol.com/fr/about.html" />
+    <link rel="alternate" hreflang="uk" href="https://maksymtopol.com/ua/about.html" />
+    <link rel="alternate" hreflang="ru" href="https://maksymtopol.com/ru/about.html" />
+    <link rel="alternate" hreflang="x-default" href="https://maksymtopol.com/about.html" />
+
     <link rel="stylesheet" href="style.css" />
     <link rel="modulepreload" href="js-files/header/switch-header.js" />
     <link rel="modulepreload" href="js-files/header/language-dropdown-list.js" />
@@ -51,6 +57,47 @@
     <link rel="modulepreload" href="js-files/body/contact-form.js" />
     <link rel="modulepreload" href="js-files/i18n/i18n.js" />
     <link rel="modulepreload" href="js-files/i18n/translations.js" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AboutPage",
+            "@id": "https://maksymtopol.com/about.html#webpage",
+            "url": "https://maksymtopol.com/about.html",
+            "name": "About - Maksym Topol",
+            "description": "I’m Maksym Topol. Before writing any code, I find out what’s actually not working in your business.",
+            "isPartOf": {
+              "@id": "https://maksymtopol.com/#website"
+            },
+            "inLanguage": "en",
+            "about": {
+              "@id": "https://maksymtopol.com/#person"
+            },
+            "mainEntity": {
+              "@id": "https://maksymtopol.com/#person"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://maksymtopol.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "About",
+                "item": "https://maksymtopol.com/about.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <header class="header" id="header">
@@ -135,13 +182,13 @@
                 EN
               </li>
               <li class="language__block-content-item" data-lang="fr">
-                <a href="#" class="language__block-content-link">FR</a>
+                <a href="/fr/about.html" class="language__block-content-link" hreflang="fr">FR</a>
               </li>
               <li class="language__block-content-item" data-lang="ua">
-                <a href="#" class="language__block-content-link">UA</a>
+                <a href="/ua/about.html" class="language__block-content-link" hreflang="uk">UA</a>
               </li>
               <li class="language__block-content-item" data-lang="ru">
-                <a href="#" class="language__block-content-link">RU</a>
+                <a href="/ru/about.html" class="language__block-content-link" hreflang="ru">RU</a>
               </li>
             </ul>
           </div>

@@ -61,8 +61,8 @@ function applyInitialTheme() {
   const savedTheme = localStorage.getItem('theme');
   if (savedTheme === 'dark') {
     document.body.classList.add('dark-theme');
-    headerLogo.src = 'icons/myLogo-icons/logo-white.png';
-    if (introMark) introMark.src = 'icons/myLogo-icons/logo-white.png';
+    headerLogo.src = '/icons/myLogo-icons/logo-white.png';
+    if (introMark) introMark.src = '/icons/myLogo-icons/logo-white.png';
     themeSwitch.checked = true;
   }
 }

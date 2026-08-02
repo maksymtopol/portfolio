@@ -6,7 +6,12 @@ export function initWorkLightbox() {
   overlay.className = 'lightbox';
   overlay.setAttribute('aria-hidden', 'true');
   overlay.innerHTML = `
-    <button class="lightbox__close" type="button" aria-label="Закрыть">×</button>
+    <button
+      class="lightbox__close"
+      type="button"
+      aria-label="Close"
+      data-i18n-attr="aria-label:lightbox.close"
+    >×</button>
     <div class="lightbox__scroll">
       <img class="lightbox__image" alt="" />
       <div class="lightbox__end">

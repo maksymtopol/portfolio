@@ -1,5 +1,6 @@
 export const translations = {
   en: {
+    'nav.home': 'home',
     'nav.about': 'about',
     'nav.learn': 'process',
     'nav.portfolio': 'portfolio',
@@ -29,6 +30,7 @@ export const translations = {
 
     'lightbox.endText': 'want to click through it yourself?',
     'lightbox.live': 'open the live site →',
+    'lightbox.close': 'Close',
 
     'footer.top': 'back to top ↑',
     'footer.copy': '© {year} Maksym Topol - built from scratch.',
@@ -36,7 +38,7 @@ export const translations = {
     'about.eyebrow': 'introduction',
     'about.title': 'about me',
     'about.lead':
-      "I'm Maksym. Before I write any code, I want to know what's actually not working in your business.",
+      "I'm Maksym Topol. Before I write any code, I want to know what's actually not working in your business.",
     'about.approachTitle': 'my approach',
     'about.card1Title': 'Understand first',
     'about.card1Body':
@@ -166,9 +168,30 @@ export const translations = {
     'contact.formSuccess': 'Thanks! Your message is on its way.',
     'contact.formError':
       'Something went wrong. Please try again or email me directly.',
+
+    'meta.jobTitle': 'Frontend Developer',
+    'meta.index.title': 'Maksym Topol - frontend developer',
+    'meta.index.desc':
+      'Frontend developer who starts with your business problem, not the design. Websites for small businesses - and honest advice when you don’t need one.',
+    'meta.about.title': 'About - Maksym Topol',
+    'meta.about.desc':
+      'I’m Maksym Topol. Before writing any code, I find out what’s actually not working in your business.',
+    'meta.learn.title': 'Process - Maksym Topol',
+    'meta.learn.desc':
+      'Conversation, research, recommendation - and only then code. Most websites start with looks; mine start with goals.',
+    'meta.portfolio.title': 'Portfolio - Maksym Topol',
+    'meta.portfolio.desc':
+      'Selected work by Maksym Topol - real projects and one honest story about a website I didn’t build.',
+    'meta.contact.title': 'Contact - Maksym Topol',
+    'meta.contact.desc':
+      'Tell me about your business in a couple of sentences. I read everything and reply within a day.',
+    'meta.case.title': 'The website I didn’t build - Maksym Topol',
+    'meta.case.desc':
+      'Why I told a client not to build a website: a real story about how a few questions saved her budget.',
   },
 
   fr: {
+    'nav.home': 'accueil',
     'nav.about': 'à propos',
     'nav.learn': 'processus',
     'nav.portfolio': 'portfolio',
@@ -198,6 +221,7 @@ export const translations = {
 
     'lightbox.endText': 'envie de le parcourir vous-même ?',
     'lightbox.live': 'ouvrir le site en ligne →',
+    'lightbox.close': 'Fermer',
 
     'footer.top': 'retour en haut ↑',
     'footer.copy': '© {year} Maksym Topol - fait à la main.',
@@ -205,7 +229,7 @@ export const translations = {
     'about.eyebrow': 'introduction',
     'about.title': 'à propos',
     'about.lead':
-      "Je suis Maksym. Avant d'écrire la moindre ligne de code, je veux comprendre ce qui ne marche pas vraiment dans votre activité.",
+      "Je suis Maksym Topol. Avant d'écrire la moindre ligne de code, je veux comprendre ce qui ne marche pas vraiment dans votre activité.",
     'about.approachTitle': 'ma démarche',
     'about.card1Title': "Comprendre d'abord",
     'about.card1Body':
@@ -335,9 +359,30 @@ export const translations = {
     'contact.formSuccess': 'Merci ! Votre message est en route.',
     'contact.formError':
       'Une erreur est survenue. Réessayez ou écrivez-moi directement.',
+
+    'meta.jobTitle': 'Développeur frontend',
+    'meta.index.title': 'Maksym Topol - développeur frontend',
+    'meta.index.desc':
+      'Développeur frontend qui part du problème de votre activité, pas du design. Des sites pour petites entreprises - et un conseil honnête quand vous n’en avez pas besoin.',
+    'meta.about.title': 'À propos - Maksym Topol',
+    'meta.about.desc':
+      'Je suis Maksym Topol. Avant d’écrire du code, je cherche ce qui ne fonctionne vraiment pas dans votre activité.',
+    'meta.learn.title': 'Processus - Maksym Topol',
+    'meta.learn.desc':
+      'Conversation, recherche, recommandation - et seulement ensuite le code. La plupart des sites partent de l’apparence, les miens partent des objectifs.',
+    'meta.portfolio.title': 'Portfolio - Maksym Topol',
+    'meta.portfolio.desc':
+      'Travaux sélectionnés de Maksym Topol - de vrais projets et une histoire honnête sur un site que je n’ai pas construit.',
+    'meta.contact.title': 'Contact - Maksym Topol',
+    'meta.contact.desc':
+      'Parlez-moi de votre activité en quelques phrases. Je lis tout et je réponds sous 24 heures.',
+    'meta.case.title': 'Le site que je n’ai pas construit - Maksym Topol',
+    'meta.case.desc':
+      'Pourquoi j’ai déconseillé un site à une cliente : une histoire vraie où quelques questions ont sauvé son budget.',
   },
 
   ua: {
+    'nav.home': 'головна',
     'nav.about': 'про мене',
     'nav.learn': 'процес',
     'nav.portfolio': 'роботи',
@@ -367,6 +412,7 @@ export const translations = {
 
     'lightbox.endText': 'хочете поклікати самі?',
     'lightbox.live': 'відкрити живий сайт →',
+    'lightbox.close': 'Закрити',
 
     'footer.top': 'нагору ↑',
     'footer.copy': '© {year} Максим Топол - зроблено вручну.',
@@ -374,7 +420,7 @@ export const translations = {
     'about.eyebrow': 'знайомство',
     'about.title': 'про мене',
     'about.lead':
-      'Я Максим. Перш ніж писати код, я хочу зрозуміти, що насправді не працює у вашому бізнесі.',
+      'Я Максим Топол. Перш ніж писати код, я хочу зрозуміти, що насправді не працює у вашому бізнесі.',
     'about.approachTitle': 'мій підхід',
     'about.card1Title': 'Спершу зрозуміти',
     'about.card1Body':
@@ -504,9 +550,30 @@ export const translations = {
     'contact.formSuccess': 'Дякую! Повідомлення надіслано.',
     'contact.formError':
       'Щось пішло не так. Спробуйте ще раз або напишіть на пошту напряму.',
+
+    'meta.jobTitle': 'Фронтенд-розробник',
+    'meta.index.title': 'Максим Топол - фронтенд-розробник',
+    'meta.index.desc':
+      'Максим Топол - фронтенд-розробник. Починаю із задачі вашого бізнесу, а не з дизайну. Сайти для малого бізнесу і чесна порада, коли сайт вам не потрібен.',
+    'meta.about.title': 'Про мене - Максим Топол',
+    'meta.about.desc':
+      'Я Максим Топол. Перш ніж писати код, я зʼясовую, що насправді не працює у вашому бізнесі.',
+    'meta.learn.title': 'Процес - Максим Топол',
+    'meta.learn.desc':
+      'Розмова, дослідження, рекомендація - і лише потім код. Більшість сайтів починають із вигляду, мої - з цілей.',
+    'meta.portfolio.title': 'Роботи - Максим Топол',
+    'meta.portfolio.desc':
+      'Вибрані роботи Максима Топола - реальні проєкти та чесна історія про сайт, який я не став робити.',
+    'meta.contact.title': 'Контакти - Максим Топол',
+    'meta.contact.desc':
+      'Розкажіть про свій бізнес у кількох реченнях. Я читаю все і відповідаю протягом дня.',
+    'meta.case.title': 'Сайт, який я не став робити - Максим Топол',
+    'meta.case.desc':
+      'Чому я відмовив клієнтці робити сайт: реальна історія про те, як кілька запитань зекономили її бюджет.',
   },
 
   ru: {
+    'nav.home': 'главная',
     'nav.about': 'обо мне',
     'nav.learn': 'процесс',
     'nav.portfolio': 'работы',
@@ -536,6 +603,7 @@ export const translations = {
 
     'lightbox.endText': 'хотите покликать сами?',
     'lightbox.live': 'открыть живой сайт →',
+    'lightbox.close': 'Закрыть',
 
     'footer.top': 'наверх ↑',
     'footer.copy': '© {year} Максим Топол - сделано вручную.',
@@ -543,7 +611,7 @@ export const translations = {
     'about.eyebrow': 'знакомство',
     'about.title': 'обо мне',
     'about.lead':
-      'Я Максим. Прежде чем писать код, я хочу понять, что на самом деле не работает в вашем бизнесе.',
+      'Я Максим Топол. Прежде чем писать код, я хочу понять, что на самом деле не работает в вашем бизнесе.',
     'about.approachTitle': 'мой подход',
     'about.card1Title': 'Сначала понять',
     'about.card1Body':
@@ -673,5 +741,25 @@ export const translations = {
     'contact.formSuccess': 'Спасибо! Сообщение отправлено.',
     'contact.formError':
       'Что-то пошло не так. Попробуйте ещё раз или напишите на почту напрямую.',
+
+    'meta.jobTitle': 'Фронтенд-разработчик',
+    'meta.index.title': 'Максим Топол - фронтенд-разработчик',
+    'meta.index.desc':
+      'Максим Топол - фронтенд-разработчик. Начинаю с задачи вашего бизнеса, а не с дизайна. Сайты для малого бизнеса и честный совет, когда сайт вам не нужен.',
+    'meta.about.title': 'Обо мне - Максим Топол',
+    'meta.about.desc':
+      'Я Максим Топол. Прежде чем писать код, я выясняю, что на самом деле не работает в вашем бизнесе.',
+    'meta.learn.title': 'Процесс - Максим Топол',
+    'meta.learn.desc':
+      'Разговор, исследование, рекомендация - и только потом код. Большинство сайтов начинают с внешнего вида, мои - с целей.',
+    'meta.portfolio.title': 'Работы - Максим Топол',
+    'meta.portfolio.desc':
+      'Избранные работы Максима Топола - реальные проекты и честная история про сайт, который я не стал делать.',
+    'meta.contact.title': 'Контакты - Максим Топол',
+    'meta.contact.desc':
+      'Расскажите о своём бизнесе в паре предложений. Я читаю всё и отвечаю в течение дня.',
+    'meta.case.title': 'Сайт, который я не стал делать - Максим Топол',
+    'meta.case.desc':
+      'Почему я отговорил клиентку делать сайт: реальная история о том, как несколько вопросов сэкономили ей бюджет.',
   },
 };

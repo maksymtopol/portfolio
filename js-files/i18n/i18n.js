@@ -1,16 +1,17 @@
 import { translations } from './translations.js';
 
-const STORAGE_KEY = 'lang';
 const DEFAULT_LANG = 'en';
 
+// the language is decided by the URL and baked into <html lang> at build time,
+// so the BCP 47 tag needs mapping onto the dictionary key
+const DICT_BY_TAG = { en: 'en', fr: 'fr', uk: 'ua', ru: 'ru' };
+
 export function getCurrentLanguage() {
-  return localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG;
+  return DICT_BY_TAG[document.documentElement.lang] || DEFAULT_LANG;
 }
 
 export function applyLanguage(code) {
   const dict = translations[code] || translations[DEFAULT_LANG];
-
-  document.documentElement.lang = code;
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
@@ -29,7 +30,6 @@ export function applyLanguage(code) {
     });
   });
 
-  localStorage.setItem(STORAGE_KEY, code);
   markActiveLanguageItem(code);
 }
 
@@ -48,23 +48,8 @@ function markActiveLanguageItem(code) {
   });
 }
 
+// the static markup is already translated - this only covers nodes the JS
+// injects at runtime, and keeps the dropdown state in sync
 export function initLanguage() {
   applyLanguage(getCurrentLanguage());
-
-  document.querySelectorAll('.language__block-content-item').forEach((item) => {
-    item.addEventListener('click', (e) => {
-      e.preventDefault();
-      const code = item.dataset.lang;
-      if (!code) return;
-      applyLanguage(code);
-      closeDropdown();
-    });
-  });
-}
-
-function closeDropdown() {
-  const checkbox = document.getElementById('button-language-dropdown');
-  if (!checkbox) return;
-  checkbox.checked = false;
-  checkbox.dispatchEvent(new Event('change'));
 }
