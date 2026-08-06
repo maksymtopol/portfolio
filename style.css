@@ -1038,6 +1038,10 @@ body.dark-theme .latest__thumb {
   background: linear-gradient(135deg, #cfe6f6, #5f8fb0);
 }
 
+.latest__thumb--5 {
+  background: linear-gradient(135deg, #f6d9de, #b0707f);
+}
+
 .latest__shot {
   position: absolute;
   inset: 0;
@@ -1969,6 +1973,9 @@ body.dark-theme .work__group-title {
 .work__grid [data-reveal]:nth-child(4) {
   transition-delay: 0.3s;
 }
+.work__grid [data-reveal]:nth-child(5) {
+  transition-delay: 0.4s;
+}
 
 .work__card {
   display: flex;
@@ -2015,6 +2022,9 @@ body.dark-theme .work__group-title {
 }
 .work__thumb--5 {
   background: linear-gradient(135deg, #cfe6f6, #5f8fb0);
+}
+.work__thumb--6 {
+  background: linear-gradient(135deg, #f6d9de, #b0707f);
 }
 
 .work__shot {
@@ -2076,6 +2086,9 @@ body.dark-theme .work__group-title {
 }
 .work__card--sky .work__category {
   color: var(--accent-sky-strong);
+}
+.work__card--rose .work__category {
+  color: var(--accent-rose-strong);
 }
 
 .work__card .work__thumb,
