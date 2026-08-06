@@ -259,12 +259,41 @@
 
         <div class="work__grid">
           <a
+            href="images/work/podcast-full.jpg"
+            data-full="images/work/podcast-full.jpg"
+            data-live="https://maksymtopol.github.io/podcast-site/"
+            id="podcast"
+            class="work__card work__card--sky"
+            data-reveal="left"
+          >
+            <div class="work__thumb work__thumb--5">
+              <img
+                class="work__shot"
+                src="images/work/podcast-thumb.jpg"
+                alt="Resonator - podcast site with an audio player"
+                width="900"
+                height="675"
+                loading="lazy"
+              />
+            </div>
+            <span class="work__category" data-i18n="portfolio.p1.cat"
+              >Podcast site</span
+            >
+            <h2 class="work__name" data-i18n="portfolio.p1.name">
+              Resonator podcast
+            </h2>
+            <p class="work__desc" data-i18n="portfolio.p1.desc">
+              Podcast site with a built-in audio player - episode cards, host
+              pages and a slider that works on touch.
+            </p>
+          </a>
+          <a
             href="images/work/kropp-full.jpg"
             data-full="images/work/kropp-full.jpg"
             data-live="https://maksymtopol.github.io/kropp-fitness/"
             id="kropp"
             class="work__card work__card--peach"
-            data-reveal="left"
+            data-reveal="right"
           >
             <div class="work__thumb work__thumb--1">
               <img
@@ -276,13 +305,13 @@
                 loading="lazy"
               />
             </div>
-            <span class="work__category" data-i18n="portfolio.p1.cat"
+            <span class="work__category" data-i18n="portfolio.p2.cat"
               >Multipage site</span
             >
-            <h2 class="work__name" data-i18n="portfolio.p1.name">
+            <h2 class="work__name" data-i18n="portfolio.p2.name">
               Kropp Fitness
             </h2>
-            <p class="work__desc" data-i18n="portfolio.p1.desc">
+            <p class="work__desc" data-i18n="portfolio.p2.desc">
               Dark fitness site with several pages - pixel-perfect build from
               the design, responsive down to mobile.
             </p>
@@ -293,7 +322,7 @@
             data-live="https://maksymtopol.github.io/henrik-magazine/"
             id="magazine"
             class="work__card work__card--lavender"
-            data-reveal="right"
+            data-reveal="left"
           >
             <div class="work__thumb work__thumb--2">
               <img
@@ -305,13 +334,13 @@
                 loading="lazy"
               />
             </div>
-            <span class="work__category" data-i18n="portfolio.p2.cat"
+            <span class="work__category" data-i18n="portfolio.p3.cat"
               >Magazine theme</span
             >
-            <h2 class="work__name" data-i18n="portfolio.p2.name">
+            <h2 class="work__name" data-i18n="portfolio.p3.name">
               Henrik magazine
             </h2>
-            <p class="work__desc" data-i18n="portfolio.p2.desc">
+            <p class="work__desc" data-i18n="portfolio.p3.desc">
               Complex editorial magazine layout - grid, typography and a full
               mobile version.
             </p>
@@ -322,7 +351,7 @@
             data-live="https://maksymtopol.github.io/coffee-shop/"
             id="coffee"
             class="work__card work__card--amber"
-            data-reveal="left"
+            data-reveal="right"
           >
             <div class="work__thumb work__thumb--4">
               <img
@@ -334,13 +363,13 @@
                 loading="lazy"
               />
             </div>
-            <span class="work__category" data-i18n="portfolio.p3.cat"
+            <span class="work__category" data-i18n="portfolio.p4.cat"
               >Online store</span
             >
-            <h2 class="work__name" data-i18n="portfolio.p3.name">
+            <h2 class="work__name" data-i18n="portfolio.p4.name">
               Early Birds coffee
             </h2>
-            <p class="work__desc" data-i18n="portfolio.p3.desc">
+            <p class="work__desc" data-i18n="portfolio.p4.desc">
               Coffee shop with a full storefront - product cards, booking form
               and blog.
             </p>
@@ -352,13 +381,13 @@
           <span data-i18n="portfolio.groupTitle2">one honest story</span>
         </h2>
 
-        <div class="work__grid">
-          <a
-            href="case-no-website.html"
-            class="work__card work__card--sage"
-            data-reveal="left"
-          >
-            <div class="work__thumb work__thumb--3"></div>
+        <a
+          href="case-no-website.html"
+          class="work__feature work__card--sage"
+          data-reveal="up"
+        >
+          <div class="work__thumb work__thumb--3"></div>
+          <div class="work__feature-body">
             <span class="work__category" data-i18n="portfolio.case.cat"
               >Case study</span
             >
@@ -369,8 +398,11 @@
               The most useful advice I've given so far cost nothing. Here's the
               full story.
             </p>
-          </a>
-        </div>
+            <span class="work__feature-link" data-i18n="portfolio.case.link"
+              >read the story →</span
+            >
+          </div>
+        </a>
 
         <section class="work__cta" data-reveal="up">
           <h2 class="work__cta-title" data-i18n="portfolio.ctaTitle">

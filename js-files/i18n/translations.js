@@ -21,10 +21,10 @@ export const translations = {
 
     'latest.title': 'latest work',
     'latest.more': 'view all →',
-    'latest.proj1.cat': 'Multipage site',
-    'latest.proj1.name': 'Kropp Fitness',
-    'latest.proj2.cat': 'Magazine theme',
-    'latest.proj2.name': 'Henrik magazine',
+    'latest.proj1.cat': 'Podcast site',
+    'latest.proj1.name': 'Resonator podcast',
+    'latest.proj2.cat': 'Multipage site',
+    'latest.proj2.name': 'Kropp Fitness',
     'latest.proj3.cat': 'Online store',
     'latest.proj3.name': 'Early Birds coffee',
 
@@ -132,22 +132,27 @@ export const translations = {
       "A few projects - and one story about a website I didn't build.",
     'portfolio.groupTitle': 'recent things',
     'portfolio.groupTitle2': 'one honest story',
-    'portfolio.p1.cat': 'Multipage site',
-    'portfolio.p1.name': 'Kropp Fitness',
+    'portfolio.p1.cat': 'Podcast site',
+    'portfolio.p1.name': 'Resonator podcast',
     'portfolio.p1.desc':
-      'Dark fitness site with several pages - pixel-perfect build from the design, responsive down to mobile.',
-    'portfolio.p2.cat': 'Magazine theme',
-    'portfolio.p2.name': 'Henrik magazine',
+      'Podcast site with a built-in audio player - episode cards, host pages and a slider that works on touch.',
+    'portfolio.p2.cat': 'Multipage site',
+    'portfolio.p2.name': 'Kropp Fitness',
     'portfolio.p2.desc':
-      'Complex editorial magazine layout - grid, typography and a full mobile version.',
-    'portfolio.p3.cat': 'Online store',
-    'portfolio.p3.name': 'Early Birds coffee',
+      'Dark fitness site with several pages - pixel-perfect build from the design, responsive down to mobile.',
+    'portfolio.p3.cat': 'Magazine theme',
+    'portfolio.p3.name': 'Henrik magazine',
     'portfolio.p3.desc':
+      'Complex editorial magazine layout - grid, typography and a full mobile version.',
+    'portfolio.p4.cat': 'Online store',
+    'portfolio.p4.name': 'Early Birds coffee',
+    'portfolio.p4.desc':
       'Coffee shop with a full storefront - product cards, booking form and blog.',
     'portfolio.case.cat': 'Case study',
     'portfolio.case.name': 'Why I told a client not to build a website',
     'portfolio.case.desc':
       "The most useful advice I've given so far cost nothing. Here's the full story.",
+    'portfolio.case.link': 'read the story →',
     'portfolio.ctaTitle': 'got a project in mind?',
     'portfolio.ctaBody':
       "Tell me what's not working in your business. Worst case, you get a free second opinion.",
@@ -212,10 +217,10 @@ export const translations = {
 
     'latest.title': 'derniers travaux',
     'latest.more': 'tout voir →',
-    'latest.proj1.cat': 'Site multipage',
-    'latest.proj1.name': 'Kropp Fitness',
-    'latest.proj2.cat': 'Thème magazine',
-    'latest.proj2.name': 'Magazine Henrik',
+    'latest.proj1.cat': 'Site de podcast',
+    'latest.proj1.name': 'Podcast Resonator',
+    'latest.proj2.cat': 'Site multipage',
+    'latest.proj2.name': 'Kropp Fitness',
     'latest.proj3.cat': 'Boutique en ligne',
     'latest.proj3.name': 'Café Early Birds',
 
@@ -323,22 +328,27 @@ export const translations = {
       "Quelques projets - et l'histoire d'un site que je n'ai pas construit.",
     'portfolio.groupTitle': 'récemment',
     'portfolio.groupTitle2': 'une histoire honnête',
-    'portfolio.p1.cat': 'Site multipage',
-    'portfolio.p1.name': 'Kropp Fitness',
+    'portfolio.p1.cat': 'Site de podcast',
+    'portfolio.p1.name': 'Podcast Resonator',
     'portfolio.p1.desc':
-      'Site fitness sombre en plusieurs pages - intégration pixel-perfect du design, responsive jusqu\'au mobile.',
-    'portfolio.p2.cat': 'Thème magazine',
-    'portfolio.p2.name': 'Magazine Henrik',
+      'Site de podcast avec lecteur audio intégré - fiches d\'épisodes, pages des animateurs et un slider tactile.',
+    'portfolio.p2.cat': 'Site multipage',
+    'portfolio.p2.name': 'Kropp Fitness',
     'portfolio.p2.desc':
-      'Mise en page magazine complexe - grille éditoriale, typographie et version mobile complète.',
-    'portfolio.p3.cat': 'Boutique en ligne',
-    'portfolio.p3.name': 'Café Early Birds',
+      'Site fitness sombre en plusieurs pages - intégration pixel-perfect du design, responsive jusqu\'au mobile.',
+    'portfolio.p3.cat': 'Thème magazine',
+    'portfolio.p3.name': 'Magazine Henrik',
     'portfolio.p3.desc':
+      'Mise en page magazine complexe - grille éditoriale, typographie et version mobile complète.',
+    'portfolio.p4.cat': 'Boutique en ligne',
+    'portfolio.p4.name': 'Café Early Birds',
+    'portfolio.p4.desc':
       'Café avec une vraie boutique - fiches produits, réservation et blog.',
     'portfolio.case.cat': 'Étude de cas',
     'portfolio.case.name': "Pourquoi j'ai déconseillé un site à une cliente",
     'portfolio.case.desc':
       "Le conseil le plus utile que j'aie donné n'a rien coûté. Voici l'histoire complète.",
+    'portfolio.case.link': "lire l'histoire →",
     'portfolio.ctaTitle': 'un projet en tête ?',
     'portfolio.ctaBody':
       'Dites-moi ce qui ne marche pas dans votre activité. Au pire, vous repartez avec un deuxième avis gratuit.',
@@ -403,10 +413,10 @@ export const translations = {
 
     'latest.title': 'останні роботи',
     'latest.more': 'усі роботи →',
-    'latest.proj1.cat': 'Багатосторінковий',
-    'latest.proj1.name': 'Kropp Fitness',
-    'latest.proj2.cat': 'Журнал',
-    'latest.proj2.name': 'Журнал Henrik',
+    'latest.proj1.cat': 'Сайт подкасту',
+    'latest.proj1.name': 'Подкаст Resonator',
+    'latest.proj2.cat': 'Багатосторінковий',
+    'latest.proj2.name': 'Kropp Fitness',
     'latest.proj3.cat': 'Інтернет-магазин',
     'latest.proj3.name': 'Кав\'ярня Early Birds',
 
@@ -514,22 +524,27 @@ export const translations = {
       'Кілька проєктів - і одна історія про сайт, якого я не зробив.',
     'portfolio.groupTitle': 'останнє',
     'portfolio.groupTitle2': 'одна чесна історія',
-    'portfolio.p1.cat': 'Багатосторінковий',
-    'portfolio.p1.name': 'Kropp Fitness',
+    'portfolio.p1.cat': 'Сайт подкасту',
+    'portfolio.p1.name': 'Подкаст Resonator',
     'portfolio.p1.desc':
-      'Темний фітнес-сайт на кілька сторінок - попіксельна верстка за дизайном, адаптив аж до мобільної.',
-    'portfolio.p2.cat': 'Журнал',
-    'portfolio.p2.name': 'Журнал Henrik',
+      'Сайт подкасту з вбудованим аудіоплеєром - картки епізодів, сторінки ведучих і слайдер під тач.',
+    'portfolio.p2.cat': 'Багатосторінковий',
+    'portfolio.p2.name': 'Kropp Fitness',
     'portfolio.p2.desc':
-      'Складна журнальна верстка: редакторська сітка, типографіка й повноцінна мобільна версія.',
-    'portfolio.p3.cat': 'Інтернет-магазин',
-    'portfolio.p3.name': 'Кав\'ярня Early Birds',
+      'Темний фітнес-сайт на кілька сторінок - попіксельна верстка за дизайном, адаптив аж до мобільної.',
+    'portfolio.p3.cat': 'Журнал',
+    'portfolio.p3.name': 'Журнал Henrik',
     'portfolio.p3.desc':
+      'Складна журнальна верстка: редакторська сітка, типографіка й повноцінна мобільна версія.',
+    'portfolio.p4.cat': 'Інтернет-магазин',
+    'portfolio.p4.name': 'Кав\'ярня Early Birds',
+    'portfolio.p4.desc':
       'Кав\'ярня з повноцінним магазином - картки товарів, бронювання столика й блог.',
     'portfolio.case.cat': 'Кейс',
     'portfolio.case.name': 'Чому я порадив клієнтці не робити сайт',
     'portfolio.case.desc':
       'Найкорисніша порада, яку я давав, не коштувала нічого. Ось повна історія.',
+    'portfolio.case.link': 'читати історію →',
     'portfolio.ctaTitle': 'маєте ідею проєкту?',
     'portfolio.ctaBody':
       'Розкажіть, що не працює у вашому бізнесі. У найгіршому разі отримаєте безкоштовну другу думку.',
@@ -594,10 +609,10 @@ export const translations = {
 
     'latest.title': 'последние работы',
     'latest.more': 'все работы →',
-    'latest.proj1.cat': 'Многостраничник',
-    'latest.proj1.name': 'Kropp Fitness',
-    'latest.proj2.cat': 'Журнал',
-    'latest.proj2.name': 'Журнал Henrik',
+    'latest.proj1.cat': 'Сайт подкаста',
+    'latest.proj1.name': 'Подкаст Resonator',
+    'latest.proj2.cat': 'Многостраничник',
+    'latest.proj2.name': 'Kropp Fitness',
     'latest.proj3.cat': 'Интернет-магазин',
     'latest.proj3.name': 'Кофейня Early Birds',
 
@@ -705,22 +720,27 @@ export const translations = {
       'Несколько проектов - и одна история о сайте, который я не стал делать.',
     'portfolio.groupTitle': 'последнее',
     'portfolio.groupTitle2': 'одна честная история',
-    'portfolio.p1.cat': 'Многостраничник',
-    'portfolio.p1.name': 'Kropp Fitness',
+    'portfolio.p1.cat': 'Сайт подкаста',
+    'portfolio.p1.name': 'Подкаст Resonator',
     'portfolio.p1.desc':
-      'Тёмный фитнес-сайт на несколько страниц - попиксельная вёрстка по дизайну, адаптив вплоть до мобильной.',
-    'portfolio.p2.cat': 'Журнал',
-    'portfolio.p2.name': 'Журнал Henrik',
+      'Сайт подкаста со встроенным аудиоплеером - карточки эпизодов, страницы ведущих и слайдер под тач.',
+    'portfolio.p2.cat': 'Многостраничник',
+    'portfolio.p2.name': 'Kropp Fitness',
     'portfolio.p2.desc':
-      'Сложная журнальная вёрстка: редакторская сетка, типографика и полноценная мобильная версия.',
-    'portfolio.p3.cat': 'Интернет-магазин',
-    'portfolio.p3.name': 'Кофейня Early Birds',
+      'Тёмный фитнес-сайт на несколько страниц - попиксельная вёрстка по дизайну, адаптив вплоть до мобильной.',
+    'portfolio.p3.cat': 'Журнал',
+    'portfolio.p3.name': 'Журнал Henrik',
     'portfolio.p3.desc':
+      'Сложная журнальная вёрстка: редакторская сетка, типографика и полноценная мобильная версия.',
+    'portfolio.p4.cat': 'Интернет-магазин',
+    'portfolio.p4.name': 'Кофейня Early Birds',
+    'portfolio.p4.desc':
       'Кофейня с полноценным магазином - карточки товаров, бронь столика и блог.',
     'portfolio.case.cat': 'Кейс',
     'portfolio.case.name': 'Почему я посоветовал клиентке не делать сайт',
     'portfolio.case.desc':
       'Самый полезный совет, который я давал, не стоил ничего. Вот полная история.',
+    'portfolio.case.link': 'читать историю →',
     'portfolio.ctaTitle': 'есть идея проекта?',
     'portfolio.ctaBody':
       'Расскажите, что не работает в вашем бизнесе. В худшем случае получите бесплатное второе мнение.',

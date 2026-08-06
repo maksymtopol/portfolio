@@ -1034,6 +1034,10 @@ body.dark-theme .latest__thumb {
   background: linear-gradient(135deg, #d8e8d0, #6a8a64);
 }
 
+.latest__thumb--4 {
+  background: linear-gradient(135deg, #cfe6f6, #5f8fb0);
+}
+
 .latest__shot {
   position: absolute;
   inset: 0;
@@ -1904,8 +1908,10 @@ body.dark-theme .work__lead {
   color: var(--color-light-300);
 }
 
+/* the label sits on a hairline that runs to the edge, so both groups read as
+   the same kind of divider whatever sits under them */
 .work__group-title {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 14px;
   margin: 0 0 28px;
@@ -1914,6 +1920,17 @@ body.dark-theme .work__lead {
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--color-gray-100);
+}
+
+.work__group-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-light-200);
+}
+
+body.dark-theme .work__group-title::after {
+  background: var(--color-gray-200);
 }
 
 .work__group-arrow {
@@ -1933,10 +1950,10 @@ body.dark-theme .work__group-title {
   margin-top: clamp(8px, 1vw, 16px);
 }
 
-/* a third card is alone on the second row - center it instead of leaving it
-   stuck to the left column */
+/* an odd card count leaves the last one alone on its row - center it instead
+   of leaving it stuck to the left column */
 @media (min-width: 769px) {
-  .work__grid > .work__card:nth-child(3):last-child {
+  .work__grid > .work__card:nth-child(odd):last-child {
     grid-column: 1 / -1;
     width: calc((100% - clamp(28px, 4vw, 64px)) / 2);
     margin-inline: auto;
@@ -1996,6 +2013,9 @@ body.dark-theme .work__group-title {
 .work__thumb--4 {
   background: linear-gradient(135deg, #f0e0c8, #b89070);
 }
+.work__thumb--5 {
+  background: linear-gradient(135deg, #cfe6f6, #5f8fb0);
+}
 
 .work__shot {
   position: absolute;
@@ -2054,14 +2074,53 @@ body.dark-theme .work__group-title {
 .work__card--amber .work__category {
   color: var(--accent-amber-strong);
 }
+.work__card--sky .work__category {
+  color: var(--accent-sky-strong);
+}
 
-.work__card .work__thumb {
+.work__card .work__thumb,
+.work__feature .work__thumb {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
 }
 
-body.dark-theme .work__card .work__thumb {
+body.dark-theme .work__card .work__thumb,
+body.dark-theme .work__feature .work__thumb {
   border-color: var(--color-gray-200);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* the case study is always a single card - a wide row keeps it from sitting
+   half-empty in the left column next to a gap */
+.work__feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--color-light-200);
+  border-radius: 26px;
+  background: var(--color-light-100);
+  text-decoration: none;
+  color: inherit;
+}
+
+body.dark-theme .work__feature {
+  border-color: var(--color-gray-300);
+  background: var(--color-gray-400);
+}
+
+.work__feature-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-right: clamp(0px, 2vw, 24px);
+}
+
+.work__feature-link {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--accent-sage-strong);
 }
 
 .work__cta {
@@ -2920,12 +2979,14 @@ body.dark-theme .learn__cta-link {
   }
 
   .latest__card:hover .latest__thumb,
-  .work__card:hover .work__thumb {
+  .work__card:hover .work__thumb,
+  .work__feature:hover .work__thumb {
     transform: translateY(-4px);
   }
 
   .latest__card:hover .latest__thumb::after,
-  .work__card:hover .work__thumb::after {
+  .work__card:hover .work__thumb::after,
+  .work__feature:hover .work__thumb::after {
     opacity: 0.32;
     transform: scale(1.04);
   }
@@ -2933,6 +2994,10 @@ body.dark-theme .learn__cta-link {
   .latest__card:hover .latest__shot,
   .work__card:hover .work__shot {
     transform: scale(1.04);
+  }
+
+  .work__feature:hover .work__feature-link {
+    color: var(--color-gray-100);
   }
 
   .contact__channel:hover .contact__channel-value {
@@ -3243,11 +3308,22 @@ body.dark-theme .learn__cta-link {
   }
 
   .work__card {
-    align-items: center;  
+    align-items: center;
   }
 
   .work__thumb {
     width: 80%;
+  }
+
+  .work__feature {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .work__feature-body {
+    align-items: center;
+    padding-right: 0;
   }
 
   .footer__inner {
