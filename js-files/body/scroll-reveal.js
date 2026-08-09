@@ -19,5 +19,15 @@ export function initScrollReveal() {
     { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
   );
 
-  els.forEach((el) => io.observe(el));
+  // a deep link like portfolio.html#podcast scrolls straight to a card, so show
+  // it right away - otherwise the browser aims at a box that is still pushed
+  // aside by the reveal transform and lands next to it
+  const anchor =
+    location.hash && document.getElementById(location.hash.slice(1));
+  const landing = anchor && anchor.closest('[data-reveal]');
+  if (landing) landing.classList.add('is-visible');
+
+  els.forEach((el) => {
+    if (el !== landing) io.observe(el);
+  });
 }

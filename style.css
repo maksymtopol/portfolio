@@ -1458,7 +1458,9 @@ body.dark-theme .page__section-title {
     clamp(80px, 11vw, 160px);
   max-width: 1100px;
   margin-inline: auto;
+  /* clip, not hidden - see the note on .work */
   overflow: hidden;
+  overflow: clip;
 }
 
 .about__halo {
@@ -1821,7 +1823,12 @@ body.dark-theme .about__values-body {
     clamp(80px, 11vw, 160px);
   max-width: 1280px;
   margin-inline: auto;
+  /* clip, not hidden: `overflow: hidden` turns this into a scroll container,
+     so landing on portfolio.html#card lets the browser scroll it sideways to
+     reach a card that is still offset by its reveal transform - and the offset
+     stays after the transform resolves. `clip` clips the halo without that. */
   overflow: hidden;
+  overflow: clip;
 }
 
 .work__halo {
@@ -2498,7 +2505,9 @@ body.dark-theme .contact-form__submit {
     clamp(80px, 11vw, 160px);
   max-width: 1180px;
   margin-inline: auto;
+  /* clip, not hidden - see the note on .work */
   overflow: hidden;
+  overflow: clip;
 }
 
 .learn__halo {
