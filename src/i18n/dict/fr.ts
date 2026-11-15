@@ -34,7 +34,7 @@ export const dict: Dict = {
   'learn.flow2Title': 'Recherche',
   'learn.flow2Body': "J'étudie les concurrents, votre site actuel et les opportunités.",
   'learn.flow3Title': 'Recommandation',
-  'learn.flow3Body': 'Je propose la solution qui a le plus de sens.',
+  'learn.flow3Body': 'Je propose la solution la plus pertinente.',
   'learn.flow4Title': 'Réalisation',
   'learn.flow4Body': "Ce n'est qu'ensuite que je conçois et code.",
   'learn.q1Title':
@@ -73,7 +73,7 @@ export const dict: Dict = {
   'case.recTitle': "ce que j'ai recommandé à la place",
   'case.rec1Title': 'Une liste de prix là où sont déjà les clients',
   'case.rec1Body':
-    'Une story épinglée avec les prix, les parfums et les conditions de livraison - les réponses avant même les questions.',
+    'Une story à la une sur Instagram avec les prix, les parfums et les conditions de livraison - les réponses avant même les questions.',
   'case.rec2Title': 'Une fiche Google Business',
   'case.rec2Body':
     'Photos, horaires, adresse, avis. Gratuit, et ça apparaît quand les gens du coin cherchent des gâteaux.',
@@ -98,21 +98,26 @@ export const dict: Dict = {
   'portfolio.p1.name': 'Boutique Corsen',
   'portfolio.p1.desc':
     'Boutique de mode monochrome - grille produits avec filtres, panier, favoris et toutes les pages internes.',
+  'portfolio.p1.alt': 'Corsen - boutique de mode monochrome',
   'portfolio.p2.cat': 'Site de podcast',
   'portfolio.p2.name': 'Podcast Resonator',
   'portfolio.p2.desc':
     "Site de podcast avec lecteur audio intégré - fiches d'épisodes, pages des animateurs et un slider tactile.",
+  'portfolio.p2.alt': 'Resonator - site de podcast avec lecteur audio',
   'portfolio.p3.cat': 'Site multipage',
   'portfolio.p3.name': 'Kropp Fitness',
   'portfolio.p3.desc':
     "Site fitness sombre en plusieurs pages - intégration pixel-perfect du design, responsive jusqu'au mobile.",
+  'portfolio.p3.alt': 'Kropp Fitness - site fitness en plusieurs pages',
   'portfolio.p4.cat': 'Thème magazine',
   'portfolio.p4.name': 'Magazine Henrik',
   'portfolio.p4.desc':
     'Mise en page magazine complexe - grille éditoriale, typographie et version mobile complète.',
+  'portfolio.p4.alt': 'Magazine Henrik - mise en page éditoriale',
   'portfolio.p5.cat': 'Boutique en ligne',
   'portfolio.p5.name': 'Café Early Birds',
   'portfolio.p5.desc': 'Café avec une vraie boutique - fiches produits, réservation et blog.',
+  'portfolio.p5.alt': 'Early Birds - boutique en ligne d’un café',
   'portfolio.case.cat': 'Étude de cas',
   'portfolio.case.name': "Pourquoi j'ai déconseillé un site à une cliente",
   'portfolio.case.desc':
@@ -172,7 +177,7 @@ export const dict: Dict = {
 
   'hero.tag': 'Maksym Topol - ingénieur ML',
   'hero.titleA': "J'entraîne des modèles sur des données.",
-  'hero.titleLive': 'Celui-ci apprend en ce moment.',
+  'hero.titleLive': "Celui-ci est en train d'apprendre.",
   'hero.titleDone': "Celui-ci vient de s'entraîner dans votre navigateur.",
   'hero.lead':
     "Je suis au début du chemin : je travaille avec des données, j'entraîne des modèles et je construis avec des LLM - et je montre comment chaque chose est faite.",
@@ -183,15 +188,15 @@ export const dict: Dict = {
   'run.paused': 'en pause',
   'run.done': 'entraîné',
   'run.epoch': 'époque',
-  'run.loss': 'loss (train)',
-  'run.acc': 'précision (test)',
+  'run.loss': 'perte (train)',
+  'run.acc': 'exactitude (test)',
   'run.model': 'modèle',
   'run.params': 'paramètres',
   'run.opt': 'optimiseur',
   'run.pause': 'pause',
   'run.resume': 'reprendre',
   'run.retrain': 'relancer ↻',
-  'run.summary': 'Entraînement terminé : {epochs} époques, précision sur le test {acc}.',
+  'run.summary': 'Entraînement terminé : {epochs} époques, exactitude sur le test {acc}.',
 
   'net.in': 'entrée',
   'net.h1': 'cachée 1',
@@ -200,7 +205,7 @@ export const dict: Dict = {
   'net.pos': 'poids > 0',
   'net.neg': 'poids < 0',
   'net.thick': 'épaisseur = |poids|',
-  'net.tile': 'chaque tuile : où ce neurone est actif',
+  'net.tile': 'chaque case : là où ce neurone est actif',
   'net.probeIdle': 'survolez ou touchez le graphique - le modèle répond',
   'net.class0': 'classe 0',
   'net.class1': 'classe 1',
@@ -225,17 +230,17 @@ export const dict: Dict = {
   'ml.p1.task':
     "Séparer deux classes de points entrelacées sur un plan. Un problème jouet, choisi parce qu'une droite ne peut pas le résoudre.",
   'ml.p1.data':
-    'Synthétiques : 300 points, 2 classes, bruit gaussien σ = 0,2. Partage 200 train / 100 test ; variables standardisées avec les statistiques du train uniquement.',
+    'Synthétiques : 300 points, 2 classes, bruit gaussien σ = 0.2. Partage 200 train / 100 test ; variables standardisées avec les statistiques du train uniquement.',
   'ml.p1.model': 'MLP 2-8-8-1 : 105 paramètres, tanh dans les couches cachées, sigmoïde en sortie.',
   'ml.p1.training':
-    'SGD par mini-lots avec momentum 0,9, taux d’apprentissage 0,006, lots de 20, 300 époques. La rétropropagation est écrite à la main en TypeScript, sans bibliothèque de ML.',
+    'SGD par mini-lots avec un momentum de 0.9, un taux d’apprentissage de 0.006, des lots de 20, 300 époques. La rétropropagation est écrite à la main en TypeScript, sans bibliothèque de ML.',
   'ml.p1.result':
     "Mesuré sur cette page, dans votre navigateur, sur le jeu de test mis de côté. C'est un jeu de données jouet : l'intérêt est le mécanisme, pas le chiffre.",
   'ml.cm': 'matrice de confusion, jeu de test',
   'ml.cmPred': 'prédit',
   'ml.cmTrue': 'réel',
-  'ml.loss': 'loss par époque, échelle log',
-  'ml.lossAria': "Courbes de la loss d'entraînement et de test par époque.",
+  'ml.loss': 'perte par époque, échelle log',
+  'ml.lossAria': "Courbes de la perte d'entraînement et de test par époque.",
   'ml.shapes': 'dimensions des tenseurs dans le réseau',
   'ml.w3': 'W₃, la dernière couche - valeurs actuelles',
   'ml.next.name': 'Prochain projet',
@@ -246,7 +251,7 @@ export const dict: Dict = {
   'llm.lead':
     "Les modèles de langue sont pour moi une direction à l'intérieur du ML : prompts, agents et pipelines autour d'un modèle.",
   'llm.tokTitle': 'ce que le modèle lit réellement',
-  'llm.tokMeta': '{n} tokens - {c} caractères - tokenizer {enc}',
+  'llm.tokMeta': 'tokens : {n} - caractères : {c} - tokenizer : {enc}',
   'llm.cmpTitle': 'la même phrase, traduite : tokens',
   'llm.cmpNote':
     'Les frontières et les identifiants des tokens sont réels : calculés avec le tokenizer à la compilation, pas dessinés à la main.',
@@ -285,7 +290,7 @@ export const dict: Dict = {
   'about.nowTitle': 'ce que je fais',
   'about.c1Title': 'Données et modèles',
   'about.c1Body':
-    "Je prépare des données, j'entraîne des modèles et je les mesure sur des données qu'ils n'ont pas vues. C'est mon activité principale.",
+    "Je prépare des données, j'entraîne des modèles et je les évalue sur des données qu'ils n'ont jamais vues. C'est mon activité principale.",
   'about.c2Title': 'LLM',
   'about.c2Body':
     "Prompts, agents et pipelines autour des modèles de langue - une direction à l'intérieur du ML, pas un métier à part.",

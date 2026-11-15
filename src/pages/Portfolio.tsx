@@ -22,7 +22,7 @@ function Lightbox({ work, onClose }: { work: Work; onClose: () => void }) {
         ×
       </button>
       <div className="lightbox__scroll">
-        <img className="lightbox__image" src={work.full} alt={work.alt} />
+        <img className="lightbox__image" src={work.full} alt={t(work.alt)} />
         <div className="lightbox__end">
           <p>{t('lightbox.endText')}</p>
           <a className="btn" href={work.live} target="_blank" rel="noopener noreferrer">
@@ -64,7 +64,7 @@ export function Portfolio() {
                   setOpen(work);
                 }}
               >
-                <img className="work__img" src={work.thumb} alt={work.alt} width="900" height="675" loading="lazy" />
+                <img className="work__img" src={work.thumb} alt={t(work.alt)} width="900" height="675" loading="lazy" />
                 <span className="mono work__cat">{t(work.cat)}</span>
                 <h3 className="work__name">{t(work.name)}</h3>
                 <p className="work__desc">{t(work.desc)}</p>

@@ -96,21 +96,26 @@ export const dict = {
   'portfolio.p1.name': 'Corsen store',
   'portfolio.p1.desc':
     'Monochrome fashion store - product grid with filters, cart, wishlist and a full set of inner pages.',
+  'portfolio.p1.alt': 'Corsen - monochrome fashion store',
   'portfolio.p2.cat': 'Podcast site',
   'portfolio.p2.name': 'Resonator podcast',
   'portfolio.p2.desc':
     'Podcast site with a built-in audio player - episode cards, host pages and a slider that works on touch.',
+  'portfolio.p2.alt': 'Resonator - podcast site with an audio player',
   'portfolio.p3.cat': 'Multipage site',
   'portfolio.p3.name': 'Kropp Fitness',
   'portfolio.p3.desc':
     'Dark fitness site with several pages - pixel-perfect build from the design, responsive down to mobile.',
+  'portfolio.p3.alt': 'Kropp Fitness - multipage fitness site',
   'portfolio.p4.cat': 'Magazine theme',
   'portfolio.p4.name': 'Henrik magazine',
   'portfolio.p4.desc':
     'Complex editorial magazine layout - grid, typography and a full mobile version.',
+  'portfolio.p4.alt': 'Henrik magazine - editorial magazine layout',
   'portfolio.p5.cat': 'Online store',
   'portfolio.p5.name': 'Early Birds coffee',
   'portfolio.p5.desc': 'Coffee shop with a full storefront - product cards, booking form and blog.',
+  'portfolio.p5.alt': 'Early Birds - coffee shop online store',
   'portfolio.case.cat': 'Case study',
   'portfolio.case.name': 'Why I told a client not to build a website',
   'portfolio.case.desc':
@@ -139,7 +144,7 @@ export const dict = {
   'meta.jobTitle': 'ML Engineer',
   'meta.index.title': 'Maksym Topol - ML engineer',
   'meta.index.desc':
-    'ML engineer at the start of the path: I work with data, train models and build on LLMs. The neural network on the home page trains in your browser.',
+    'ML engineer at the start of my path: I work with data, train models and build on LLMs. The neural network on the home page trains in your browser.',
   'meta.about.title': 'About - Maksym Topol',
   'meta.about.desc':
     'I’m Maksym Topol. I am at the start of my path in machine learning: I work with data, train models and show how they are built.',
@@ -173,7 +178,7 @@ export const dict = {
   'hero.titleLive': 'This one is learning right now.',
   'hero.titleDone': 'This one just trained in your browser.',
   'hero.lead':
-    'I am at the start of the path: I work with data, train models and build on LLMs - and I show how each thing is made.',
+    "I'm at the start of my path: I work with data, train models and build on LLMs - and I show how each thing is made.",
   'hero.ctaMl': 'ml projects ↓',
   'hero.ctaContact': 'contact',
 
@@ -244,7 +249,7 @@ export const dict = {
   'llm.lead':
     'Language models are one direction inside ML for me: prompts, agents and pipelines around a model.',
   'llm.tokTitle': 'what the model actually reads',
-  'llm.tokMeta': '{n} tokens - {c} characters - tokenizer {enc}',
+  'llm.tokMeta': 'tokens: {n} - characters: {c} - tokenizer: {enc}',
   'llm.cmpTitle': 'the same sentence, translated: tokens',
   'llm.cmpNote':
     'Token boundaries and ids are real: computed with the tokenizer at build time, not drawn by hand.',
@@ -283,7 +288,7 @@ export const dict = {
   'about.nowTitle': 'what I do',
   'about.c1Title': 'Data and models',
   'about.c1Body':
-    'I prepare data, train models and measure them on data they have not seen. This is the main thing I do.',
+    'I prepare data, train models and evaluate them on data they have not seen. This is the main thing I do.',
   'about.c2Title': 'LLM',
   'about.c2Body':
     'Prompts, agents and pipelines around language models - one direction inside ML, not a separate trade.',

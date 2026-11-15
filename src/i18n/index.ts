@@ -6,11 +6,15 @@ export type Key = keyof typeof en;
 export type Dict = Record<Key, string>;
 export type T = (key: Key, vars?: Record<string, string | number>) => string;
 
-export function createT(dict: Dict): T {
+// French puts a space before : ; ? ! and inside « » - it has to be a
+// non-breaking one, or the mark can end up alone at the start of a line
+const frenchSpaces = (text: string) => text.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+
+export function createT(dict: Dict, lang?: Lang): T {
   return (key, vars) => {
     let text = dict[key];
     if (vars) for (const [name, value] of Object.entries(vars)) text = text.replace(`{${name}}`, String(value));
-    return text;
+    return lang === 'fr' ? frenchSpaces(text) : text;
   };
 }
 
@@ -23,7 +27,7 @@ export interface Site {
 }
 
 export function createSite(lang: Lang, page: Page, dict: Dict): Site {
-  return { lang, page, t: createT(dict), href: (to, hash) => pagePath(lang, to, hash) };
+  return { lang, page, t: createT(dict, lang), href: (to, hash) => pagePath(lang, to, hash) };
 }
 
 export const SiteContext = createContext<Site | null>(null);
