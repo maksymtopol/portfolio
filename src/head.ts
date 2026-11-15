@@ -44,35 +44,41 @@ export function renderHead(lang: Lang, page: Page, dict: Dict): string {
   const home = ORIGIN + pagePath(lang, 'index');
   const crumb = CRUMB[page];
 
+  const person = {
+    '@type': 'Person',
+    '@id': `${ORIGIN}/#person`,
+    name: NAME[lang],
+    alternateName: ALIASES.filter((n) => n !== NAME[lang]),
+    jobTitle: dict['meta.jobTitle'],
+    url: home,
+    email: `mailto:${EMAIL}`,
+    knowsLanguage: ['en', 'uk', 'ru', 'fr'],
+    knowsAbout: ['Machine learning', 'Neural networks', 'Data preparation', 'Large language models', 'Web development'],
+    sameAs: [GITHUB, TELEGRAM],
+  };
+  const personRef = { '@id': person['@id'] };
+  // Google only accepts a ProfilePage whose mainEntity is the person itself,
+  // so on the home page the person is nested there instead of standing alone
+  const isProfile = TYPE[page] === 'ProfilePage';
+
   const graph: object[] = [
-    {
-      '@type': 'Person',
-      '@id': `${ORIGIN}/#person`,
-      name: NAME[lang],
-      alternateName: ALIASES.filter((n) => n !== NAME[lang]),
-      jobTitle: dict['meta.jobTitle'],
-      url: home,
-      email: `mailto:${EMAIL}`,
-      knowsLanguage: ['en', 'uk', 'ru', 'fr'],
-      knowsAbout: ['Machine learning', 'Neural networks', 'Data preparation', 'Large language models', 'Web development'],
-      sameAs: [GITHUB, TELEGRAM],
-    },
+    ...(isProfile ? [] : [person]),
     {
       '@type': 'WebSite',
       '@id': `${home}#website`,
       url: home,
       name: NAME[lang],
       inLanguage: LANG_TAG[lang],
-      publisher: { '@id': `${ORIGIN}/#person` },
+      publisher: personRef,
     },
     {
       '@type': TYPE[page],
       '@id': `${url}#webpage`,
       url,
-      ...(page === 'case-no-website' ? { headline: title.split(' - ')[0], author: { '@id': `${ORIGIN}/#person` } } : { name: title }),
+      ...(page === 'case-no-website' ? { headline: title.split(' - ')[0], author: personRef } : { name: title }),
       description: desc,
       isPartOf: { '@id': `${home}#website` },
-      about: { '@id': `${ORIGIN}/#person` },
+      ...(isProfile ? { mainEntity: person } : { about: personRef }),
       inLanguage: LANG_TAG[lang],
     },
   ];
