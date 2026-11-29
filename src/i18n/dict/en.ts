@@ -116,6 +116,16 @@ export const dict = {
   'portfolio.p5.name': 'Early Birds coffee',
   'portfolio.p5.desc': 'Coffee shop with a full storefront - product cards, booking form and blog.',
   'portfolio.p5.alt': 'Early Birds - coffee shop online store',
+  'portfolio.p6.cat': 'Client site',
+  'portfolio.p6.name': "Délice pain d'épices",
+  'portfolio.p6.desc':
+    'Site for a French workshop that bakes gingerbread to order - gallery, quote form with a photo upload, logo rebuilt in CSS and SVG.',
+  'portfolio.p6.alt': "Délice pain d'épices - site for a gingerbread workshop",
+  'portfolio.p7.cat': 'Web app',
+  'portfolio.p7.name': 'Umbral',
+  'portfolio.p7.desc':
+    'My own app for learning Spanish - React and TypeScript, review cards on an FSRS-5 scheduler I wrote by hand, 60 grammar lessons.',
+  'portfolio.p7.alt': 'Umbral - app for learning Spanish, review cards and a lesson path',
   'portfolio.case.cat': 'Case study',
   'portfolio.case.name': 'Why I told a client not to build a website',
   'portfolio.case.desc':
@@ -271,7 +281,7 @@ export const dict = {
 
   'web.title': 'Web development',
   'web.lead':
-    'Where I started, and what this site is built with. A compact corner: the stack and three projects.',
+    'Sites I build for clients - and what this one is built with. A compact corner: the stack and three projects.',
   'web.stack': 'stack',
   'web.works': 'projects',
   'web.s1': 'HTML / CSS layout from a design',

@@ -116,6 +116,16 @@ export const dict: Dict = {
   'portfolio.p5.name': 'Кофейня Early Birds',
   'portfolio.p5.desc': 'Кофейня с полноценным магазином - карточки товаров, бронь столика и блог.',
   'portfolio.p5.alt': 'Early Birds - интернет-магазин кофейни',
+  'portfolio.p6.cat': 'Клиентский сайт',
+  'portfolio.p6.name': "Délice pain d'épices",
+  'portfolio.p6.desc':
+    'Сайт французской мастерской пряников на заказ - галерея работ, форма заявки с загрузкой фото, логотип пересобран на CSS и SVG.',
+  'portfolio.p6.alt': "Délice pain d'épices - сайт мастерской пряников",
+  'portfolio.p7.cat': 'Веб-приложение',
+  'portfolio.p7.name': 'Umbral',
+  'portfolio.p7.desc':
+    'Мой проект для изучения испанского - React и TypeScript, повторение карточек по FSRS-5, написанному вручную, 60 уроков грамматики.',
+  'portfolio.p7.alt': 'Umbral - приложение для изучения испанского, карточки и путь уроков',
   'portfolio.case.cat': 'Кейс',
   'portfolio.case.name': 'Почему я посоветовал клиентке не делать сайт',
   'portfolio.case.desc':
@@ -270,7 +280,7 @@ export const dict: Dict = {
     'Схема: цепочка шагов - input, retrieve, generate, validate, output - со стрелкой повтора от validate обратно к generate.',
 
   'web.title': 'Веб-разработка',
-  'web.lead': 'С чего я начинал и на чём сделан этот сайт. Компактный угол: стек и три проекта.',
+  'web.lead': 'Сайты для клиентов - и на чём сделан этот. Компактный угол: стек и три проекта.',
   'web.stack': 'стек',
   'web.works': 'проекты',
   'web.s1': 'Вёрстка HTML / CSS по макету',

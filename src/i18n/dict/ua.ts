@@ -117,6 +117,16 @@ export const dict: Dict = {
   'portfolio.p5.desc':
     'Кав’ярня з повноцінним магазином - картки товарів, бронювання столика й блог.',
   'portfolio.p5.alt': 'Early Birds - інтернет-магазин кав’ярні',
+  'portfolio.p6.cat': 'Клієнтський сайт',
+  'portfolio.p6.name': "Délice pain d'épices",
+  'portfolio.p6.desc':
+    'Сайт французької майстерні пряників на замовлення - галерея робіт, форма заявки із завантаженням фото, логотип перезібрано на CSS і SVG.',
+  'portfolio.p6.alt': "Délice pain d'épices - сайт майстерні пряників",
+  'portfolio.p7.cat': 'Вебзастосунок',
+  'portfolio.p7.name': 'Umbral',
+  'portfolio.p7.desc':
+    'Мій проєкт для вивчення іспанської - React і TypeScript, повторення карток за FSRS-5, написаним вручну, 60 уроків граматики.',
+  'portfolio.p7.alt': 'Umbral - застосунок для вивчення іспанської, картки й шлях уроків',
   'portfolio.case.cat': 'Кейс',
   'portfolio.case.name': 'Чому я порадив клієнтці не робити сайт',
   'portfolio.case.desc':
@@ -271,7 +281,7 @@ export const dict: Dict = {
     'Схема: ланцюжок кроків - input, retrieve, generate, validate, output - зі стрілкою повтору від validate назад до generate.',
 
   'web.title': 'Веб-розробка',
-  'web.lead': 'З чого я починав і на чому зроблено цей сайт. Компактний куток: стек і три проєкти.',
+  'web.lead': 'Сайти для клієнтів - і на чому зроблено цей. Компактний куток: стек і три проєкти.',
   'web.stack': 'стек',
   'web.works': 'проєкти',
   'web.s1': 'Верстка HTML / CSS за макетом',

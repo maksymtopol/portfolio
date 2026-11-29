@@ -118,6 +118,16 @@ export const dict: Dict = {
   'portfolio.p5.name': 'Café Early Birds',
   'portfolio.p5.desc': 'Café avec une vraie boutique - fiches produits, réservation et blog.',
   'portfolio.p5.alt': 'Early Birds - boutique en ligne d’un café',
+  'portfolio.p6.cat': 'Site client',
+  'portfolio.p6.name': "Délice pain d'épices",
+  'portfolio.p6.desc':
+    "Site d'un atelier français de pains d'épices sur commande - galerie, formulaire de devis avec photo, logo refait en CSS et SVG.",
+  'portfolio.p6.alt': "Délice pain d'épices - site d'un atelier de pains d'épices",
+  'portfolio.p7.cat': 'Application web',
+  'portfolio.p7.name': 'Umbral',
+  'portfolio.p7.desc':
+    "Mon appli pour apprendre l'espagnol - React et TypeScript, révisions pilotées par un FSRS-5 écrit à la main, 60 leçons de grammaire.",
+  'portfolio.p7.alt': "Umbral - appli pour apprendre l'espagnol, cartes de révision et parcours",
   'portfolio.case.cat': 'Étude de cas',
   'portfolio.case.name': "Pourquoi j'ai déconseillé un site à une cliente",
   'portfolio.case.desc':
@@ -273,7 +283,7 @@ export const dict: Dict = {
 
   'web.title': 'Développement web',
   'web.lead':
-    "Là où j'ai commencé, et ce avec quoi ce site est construit. Un coin compact : la stack et trois projets.",
+    'Des sites pour des clients - et ce avec quoi celui-ci est construit. Un coin compact : la stack et trois projets.',
   'web.stack': 'stack',
   'web.works': 'projets',
   'web.s1': 'Intégration HTML / CSS depuis une maquette',
