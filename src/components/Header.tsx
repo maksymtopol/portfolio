@@ -23,16 +23,54 @@ let current: ViewTransition | null = null;
 // the distance and the pace looks the same on a phone and on a monitor. The
 // slow start keeps the first frames inside the button; the circle is sent past
 // the far corner, so the slow end falls outside the window.
-function openCircle(x: number, y: number, r: number) {
-  document.documentElement.animate(
+//
+// The circle is moved frame by frame rather than by the clock: when the browser
+// misses a frame, a clock would make the edge leap to catch up, while here it
+// simply goes on from where it was.
+const MAX_STEP = 24;
+
+function openCircle(transition: ViewTransition, x: number, y: number, r: number) {
+  const duration = 500 + r * 0.19;
+  const circle = document.documentElement.animate(
     { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r * 1.12}px at ${x}px ${y}px)`] },
     {
-      duration: 500 + r * 0.19,
+      duration,
       easing: 'cubic-bezier(0.55, 0, 0.55, 1)',
       fill: 'both',
       pseudoElement: '::view-transition-new(root)',
     }
   );
+  circle.pause();
+
+  let time = 0;
+  let last = 0;
+  const step = (now: number) => {
+    // a second press has already replaced this circle
+    if (current !== transition) {
+      circle.cancel();
+      return;
+    }
+    if (last) time += Math.min(now - last, MAX_STEP);
+    last = now;
+    if (time >= duration) {
+      circle.finish();
+      return;
+    }
+    circle.currentTime = time;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Right after loading the page is still settling in. An entrance that ends
+// under the circle makes it stumble, so everything lands before it starts.
+function settle() {
+  for (const animation of document.getAnimations()) {
+    const effect = animation.effect as KeyframeEffect | null;
+    // the circle of an interrupted switch is not ours to finish
+    if (effect?.pseudoElement?.startsWith('::view-transition')) continue;
+    if (effect?.getComputedTiming().endTime !== Infinity) animation.finish();
+  }
 }
 
 // the new theme opens as a circle from the button that was pressed
@@ -46,11 +84,12 @@ function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  settle();
   root.dataset.switching = '';
 
   const transition = document.startViewTransition(applyTheme);
   current = transition;
-  transition.ready.then(() => openCircle(x, y, r), () => {});
+  transition.ready.then(() => openCircle(transition, x, y, r), () => {});
   // a second press cuts the first switch short, only the last one cleans up
   const done = () => {
     if (current === transition) delete root.dataset.switching;
