@@ -127,6 +127,11 @@ export const dict: Dict = {
   'portfolio.p7.desc':
     'Мій проєкт для вивчення іспанської - React і TypeScript, повторення карток за FSRS-5, написаним вручну, 60 уроків граматики.',
   'portfolio.p7.alt': 'Umbral - застосунок для вивчення іспанської, картки й шлях уроків',
+  'portfolio.p8.cat': 'Лендинг бренду одягу',
+  'portfolio.p8.name': 'SAUMRUH',
+  'portfolio.p8.desc':
+    'Концепт лендингу для спокійного німецького бренду одягу - велика типографіка, тонкі лінії, чисті HTML і CSS без JavaScript, перевірений від 360 до 1920 px.',
+  'portfolio.p8.alt': 'SAUMRUH - лендинг мінімалістичного бренду одягу',
   'portfolio.case.cat': 'Кейс',
   'portfolio.case.name': 'Чому я порадив клієнтці не робити сайт',
   'portfolio.case.desc':
