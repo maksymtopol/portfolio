@@ -13,7 +13,7 @@ export interface Work {
   live: string;
 }
 
-const work = (id: string, n: 1 | 2 | 3 | 4 | 5 | 6 | 7, file: string, live: string): Work => ({
+const work = (id: string, n: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8, file: string, live: string): Work => ({
   id,
   cat: `portfolio.p${n}.cat`,
   name: `portfolio.p${n}.name`,
@@ -32,6 +32,7 @@ export const WORKS: Work[] = [
   work('kropp', 3, 'kropp', 'https://maksymtopol.github.io/kropp-fitness/'),
   work('magazine', 4, 'magazine', 'https://maksymtopol.github.io/henrik-magazine/'),
   work('coffee', 5, 'coffee', 'https://maksymtopol.github.io/coffee-shop/'),
+  work('saumruh', 8, 'saumruh', 'https://maksymtopol.github.io/saumruh-landing/'),
 ];
 
 export const WEB_STACK = ['HTML', 'CSS / Sass', 'JavaScript', 'TypeScript', 'React', 'WordPress', 'Elementor', 'Git'];

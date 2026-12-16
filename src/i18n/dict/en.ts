@@ -127,6 +127,11 @@ export const dict = {
   'portfolio.p7.desc':
     'My own app for learning Spanish - React and TypeScript, review cards on an FSRS-5 scheduler I wrote by hand, 60 grammar lessons.',
   'portfolio.p7.alt': 'Umbral - app for learning Spanish, review cards and a lesson path',
+  'portfolio.p8.cat': 'Fashion landing page',
+  'portfolio.p8.name': 'SAUMRUH',
+  'portfolio.p8.desc':
+    'Landing page concept for a quiet German clothing label - large type, hairline rules, plain HTML and CSS without JavaScript, checked from 360 to 1920 px.',
+  'portfolio.p8.alt': 'SAUMRUH - minimalist clothing label landing page',
   'portfolio.case.cat': 'Case study',
   'portfolio.case.name': 'Why I told a client not to build a website',
   'portfolio.case.desc':

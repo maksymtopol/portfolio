@@ -129,6 +129,11 @@ export const dict: Dict = {
   'portfolio.p7.desc':
     "Mon appli pour apprendre l'espagnol - React et TypeScript, révisions pilotées par un FSRS-5 écrit à la main, 60 leçons de grammaire.",
   'portfolio.p7.alt': "Umbral - appli pour apprendre l'espagnol, cartes de révision et parcours",
+  'portfolio.p8.cat': 'Landing page mode',
+  'portfolio.p8.name': 'SAUMRUH',
+  'portfolio.p8.desc':
+    'Concept de landing page pour une marque allemande de vêtements sobres - grande typographie, filets fins, HTML et CSS purs sans JavaScript, testée de 360 à 1920 px.',
+  'portfolio.p8.alt': "SAUMRUH - landing page d'une marque de vêtements minimaliste",
   'portfolio.case.cat': 'Étude de cas',
   'portfolio.case.name': "Pourquoi j'ai déconseillé un site à une cliente",
   'portfolio.case.desc':
