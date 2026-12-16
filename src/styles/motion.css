@@ -1,0 +1,391 @@
+/**
+  All movement of the interface in one place. Resting states live with their
+  components; everything that moves is inside the no-preference query, so
+  reduced motion gets the same site standing still.
+ */
+:root {
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* the page behind an open menu stays where it is */
+.is-locked {
+  overflow: hidden;
+}
+
+.burger {
+  display: none;
+}
+
+.header__veil {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .header__btn--menu {
+    grid-auto-flow: column;
+    gap: 9px;
+  }
+
+  /* two lines that cross when the menu is open */
+  .burger {
+    display: block;
+    position: relative;
+    width: 16px;
+    height: 7px;
+  }
+
+  .burger::before,
+  .burger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .burger::before {
+    top: 0;
+  }
+
+  .burger::after {
+    bottom: 0;
+  }
+
+  [aria-expanded='true'] > .burger::before {
+    transform: translateY(3px) rotate(45deg);
+  }
+
+  [aria-expanded='true'] > .burger::after {
+    transform: translateY(-3px) rotate(-45deg);
+  }
+
+  .header__veil {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    background: rgba(8, 10, 12, 0.55);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .header__veil.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* pages hand over to each other, the header stays */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .header {
+    view-transition-name: header;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .header.is-away {
+    transform: translateY(-100%);
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 0.16s ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 0.32s var(--ease) 0.08s both;
+  }
+
+  /* switching the theme: no fade, the new colours open as a circle */
+  [data-switching] .header {
+    view-transition-name: none;
+  }
+
+  [data-switching]::view-transition-old(root) {
+    animation: none;
+  }
+
+  [data-switching]::view-transition-new(root) {
+    animation: theme-open 0.55s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+
+  /* blocks settle into place, see motion.ts */
+  [data-reveal='wait'] {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  [data-reveal='in'] {
+    transition:
+      opacity 0.6s ease var(--delay, 0ms),
+      transform 0.75s var(--ease) var(--delay, 0ms);
+  }
+
+  /* rules are drawn, the way one would draw them */
+  .sec__index::after,
+  .page__eyebrow::before,
+  .hero__tag::before {
+    transform-origin: left;
+  }
+
+  .sec__index::after {
+    transition: transform 0.7s var(--ease) 0.25s;
+  }
+
+  [data-reveal='wait'] .sec__index::after {
+    transform: scaleX(0);
+  }
+
+  .page__eyebrow::before,
+  .hero__tag::before {
+    animation: draw 0.7s var(--ease) 0.15s both;
+  }
+
+  .cmp__bar {
+    transform-origin: left;
+    transition: transform 0.8s var(--ease) 0.3s;
+  }
+
+  [data-reveal='wait'] .cmp__bar {
+    transform: scaleX(0);
+  }
+
+  /* the top of a page rises line by line; it is never hidden, only offset */
+  .hero__title > span,
+  .hero__lead,
+  .hero__actions,
+  .page__title,
+  .page__lead {
+    animation: rise 0.7s var(--ease) both;
+  }
+
+  .hero__title > span + span,
+  .page__lead {
+    animation-delay: 0.06s;
+  }
+
+  .hero__lead {
+    animation-delay: 0.12s;
+  }
+
+  .hero__actions {
+    animation-delay: 0.18s;
+  }
+
+  .btn,
+  .ctl,
+  .header__btn,
+  .form__field {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s var(--ease);
+  }
+
+  .btn:active:not(:disabled),
+  .header__btn:active {
+    transform: scale(0.97);
+  }
+
+  .link {
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .mini__img,
+  .work__img {
+    transition: transform 0.7s var(--ease);
+  }
+
+  .channel__value,
+  .note--link .link {
+    transition: transform 0.35s var(--ease);
+  }
+
+  .note--link {
+    transition: background-color 0.25s ease;
+  }
+
+  .header__btn svg {
+    transition: transform 0.5s var(--ease);
+  }
+
+  :root[data-theme='dark'] .header__btn svg {
+    transform: rotate(180deg);
+  }
+
+  .lightbox[open] {
+    animation: sheet 0.4s var(--ease);
+  }
+
+  .lightbox[open]::backdrop {
+    animation: fade 0.3s ease;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  /* header links: the underline runs in from the left */
+  .header__link,
+  .header__lang,
+  .footer__link {
+    background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 0 1px no-repeat;
+    transition: background-size 0.35s var(--ease);
+  }
+
+  .header__link:not([aria-current]):hover,
+  .header__lang:not([aria-current]):hover,
+  .footer__link:hover {
+    text-decoration: none;
+    background-size: 100% 1px;
+  }
+
+  .mini:hover .mini__img,
+  .work:hover .work__img {
+    transform: scale(1.05);
+  }
+
+  .channel:hover .channel__value {
+    transform: translateX(8px);
+  }
+
+  .note--link:hover {
+    background-color: var(--grid);
+  }
+
+  .note--link:hover .link {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  /* the menu unrolls from under the header, its rows follow one by one */
+  .header__panel {
+    transition:
+      clip-path 0.3s var(--ease),
+      visibility 0s 0.3s;
+  }
+
+  .header__panel.is-open {
+    transition:
+      clip-path 0.5s var(--ease),
+      visibility 0s;
+  }
+
+  .header__nav li,
+  .header__langs {
+    opacity: 0;
+    transform: translateY(-14px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .is-open .header__nav li,
+  .is-open .header__langs {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.35s ease var(--row),
+      transform 0.5s var(--ease) var(--row);
+  }
+
+  .header__nav li:nth-child(1) {
+    --row: 0.08s;
+  }
+
+  .header__nav li:nth-child(2) {
+    --row: 0.13s;
+  }
+
+  .header__nav li:nth-child(3) {
+    --row: 0.18s;
+  }
+
+  .header__nav li:nth-child(4) {
+    --row: 0.23s;
+  }
+
+  .header__nav li:nth-child(5) {
+    --row: 0.28s;
+  }
+
+  .header__langs {
+    --row: 0.34s;
+  }
+
+  .header__veil {
+    transition:
+      opacity 0.3s ease,
+      visibility 0s 0.3s;
+  }
+
+  .header__veil.is-open {
+    transition: opacity 0.4s ease;
+  }
+
+  .burger::before,
+  .burger::after {
+    transition: transform 0.35s var(--ease);
+  }
+}
+
+/* paper does not scroll, so nothing may be left waiting on it */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes theme-open {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

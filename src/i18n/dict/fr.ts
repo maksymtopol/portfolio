@@ -97,26 +97,27 @@ export const dict: Dict = {
   'portfolio.p1.cat': 'E-commerce mode',
   'portfolio.p1.name': 'Boutique Corsen',
   'portfolio.p1.desc':
-    'Boutique de mode monochrome - grille produits avec filtres, panier, favoris et toutes les pages internes.',
+    "Interface d'une boutique de mode en noir et blanc - filtres et tri des produits, compteurs du panier et des favoris, slider tactile et au clavier.",
   'portfolio.p1.alt': 'Corsen - boutique de mode monochrome',
   'portfolio.p2.cat': 'Site de podcast',
   'portfolio.p2.name': 'Podcast Resonator',
   'portfolio.p2.desc':
-    "Site de podcast avec lecteur audio intégré - fiches d'épisodes, pages des animateurs et un slider tactile.",
+    'Site de podcast avec une interface de lecteur faite de zéro - sauts de 10 secondes, sourdine, barre de progression à faire glisser et carrousel tactile.',
   'portfolio.p2.alt': 'Resonator - site de podcast avec lecteur audio',
   'portfolio.p3.cat': 'Site multipage',
   'portfolio.p3.name': 'Kropp Fitness',
   'portfolio.p3.desc':
-    "Site fitness sombre en plusieurs pages - intégration pixel-perfect du design, responsive jusqu'au mobile.",
+    "Site sombre d'un club de fitness, cinq pages reliées - HTML et CSS seulement, avec des mises en page pour tablette et mobile.",
   'portfolio.p3.alt': 'Kropp Fitness - site fitness en plusieurs pages',
   'portfolio.p4.cat': 'Thème magazine',
   'portfolio.p4.name': 'Magazine Henrik',
   'portfolio.p4.desc':
-    'Mise en page magazine complexe - grille éditoriale, typographie et version mobile complète.',
+    "Page d'accueil d'un magazine - des cartes de tailles différentes sur une même grille CSS, un menu mobile sans JavaScript.",
   'portfolio.p4.alt': 'Magazine Henrik - mise en page éditoriale',
   'portfolio.p5.cat': 'Boutique en ligne',
   'portfolio.p5.name': 'Café Early Birds',
-  'portfolio.p5.desc': 'Café avec une vraie boutique - fiches produits, réservation et blog.',
+  'portfolio.p5.desc':
+    "Page d'un café - fiches produits, adresses par ville, formulaire de réservation de table et blog.",
   'portfolio.p5.alt': 'Early Birds - boutique en ligne d’un café',
   'portfolio.p6.cat': 'Site client',
   'portfolio.p6.name': "Délice pain d'épices",

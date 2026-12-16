@@ -95,26 +95,27 @@ export const dict = {
   'portfolio.p1.cat': 'Fashion e-commerce',
   'portfolio.p1.name': 'Corsen store',
   'portfolio.p1.desc':
-    'Monochrome fashion store - product grid with filters, cart, wishlist and a full set of inner pages.',
+    'Black-and-white fashion store front end - product filters and sorting, cart and wishlist counters, a slider that works by swipe and keyboard.',
   'portfolio.p1.alt': 'Corsen - monochrome fashion store',
   'portfolio.p2.cat': 'Podcast site',
   'portfolio.p2.name': 'Resonator podcast',
   'portfolio.p2.desc':
-    'Podcast site with a built-in audio player - episode cards, host pages and a slider that works on touch.',
+    'Podcast site with a player interface built from scratch - skips, mute, a draggable progress bar and an episode carousel for touch.',
   'portfolio.p2.alt': 'Resonator - podcast site with an audio player',
   'portfolio.p3.cat': 'Multipage site',
   'portfolio.p3.name': 'Kropp Fitness',
   'portfolio.p3.desc':
-    'Dark fitness site with several pages - pixel-perfect build from the design, responsive down to mobile.',
+    'Dark fitness club site on five linked pages - HTML and CSS only, with separate layouts for tablet and phone.',
   'portfolio.p3.alt': 'Kropp Fitness - multipage fitness site',
   'portfolio.p4.cat': 'Magazine theme',
   'portfolio.p4.name': 'Henrik magazine',
   'portfolio.p4.desc':
-    'Complex editorial magazine layout - grid, typography and a full mobile version.',
+    'Editorial magazine home page - cards of different sizes on one CSS grid, a mobile menu without JavaScript.',
   'portfolio.p4.alt': 'Henrik magazine - editorial magazine layout',
   'portfolio.p5.cat': 'Online store',
   'portfolio.p5.name': 'Early Birds coffee',
-  'portfolio.p5.desc': 'Coffee shop with a full storefront - product cards, booking form and blog.',
+  'portfolio.p5.desc':
+    'Coffee shop landing page - product cards, locations by city, a table booking form and a blog.',
   'portfolio.p5.alt': 'Early Birds - coffee shop online store',
   'portfolio.p6.cat': 'Client site',
   'portfolio.p6.name': "Délice pain d'épices",

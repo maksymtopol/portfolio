@@ -63,7 +63,9 @@ export function Home() {
               {WORKS.slice(0, 3).map((work) => (
                 <li key={work.id}>
                   <a className="mini" href={href('portfolio', `#${work.id}`)}>
-                    <img className="mini__img" src={work.thumb} alt={t(work.alt)} width="900" height="675" loading="lazy" />
+                    <span className="mini__frame">
+                      <img className="mini__img" src={work.thumb} alt={t(work.alt)} width="1200" height="900" loading="lazy" />
+                    </span>
                     <span className="mono mini__cat">{t(work.cat)}</span>
                     <span className="mini__name">{t(work.name)}</span>
                   </a>

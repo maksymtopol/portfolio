@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { useSite, type Key } from '../i18n';
+import { watchScroll } from '../motion';
 import { LANGS, LANG_TAG, pagePath, type Page } from '../site';
 
-function toggleTheme() {
+function applyTheme() {
   const root = document.documentElement;
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = next;
@@ -15,9 +17,30 @@ function toggleTheme() {
   window.dispatchEvent(new Event('themechange'));
 }
 
+// the new theme opens as a circle from the button that was pressed
+function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
+  const root = document.documentElement;
+  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    applyTheme();
+    return;
+  }
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  root.style.setProperty('--theme-x', `${x}px`);
+  root.style.setProperty('--theme-y', `${y}px`);
+  root.style.setProperty('--theme-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+  root.dataset.switching = '';
+  const done = () => {
+    delete root.dataset.switching;
+  };
+  document.startViewTransition(applyTheme).finished.then(done, done);
+}
+
 export function Header() {
   const { t, href, lang, page } = useSite();
   const [open, setOpen] = useState(false);
+  const [away, setAway] = useState(false);
 
   const items: { key: Key; to: string; page?: Page }[] = [
     { key: 'nav.ml', to: href('index', '#ml') },
@@ -32,12 +55,26 @@ export function Header() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false);
     };
+    // the menu only exists on narrow screens
+    const wide = window.matchMedia('(min-width: 901px)');
+    const onWide = () => setOpen(false);
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    wide.addEventListener('change', onWide);
+    document.documentElement.classList.add('is-locked');
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onWide);
+      document.documentElement.classList.remove('is-locked');
+    };
   }, [open]);
 
+  useEffect(() => watchScroll(setAway), []);
+
+  // the page has to be scrollable again before the browser jumps to #anchor
+  const follow = () => flushSync(() => setOpen(false));
+
   return (
-    <header className="header" id="top">
+    <header className={away && !open ? 'header is-away' : 'header'} onFocus={() => setAway(false)}>
       <a className="skip" href="#main">
         {t('a11y.skip')}
       </a>
@@ -55,7 +92,7 @@ export function Header() {
                   className="header__link"
                   href={item.to}
                   aria-current={item.page === page ? 'page' : undefined}
-                  onClick={() => setOpen(false)}
+                  onClick={follow}
                 >
                   {t(item.key)}
                 </a>
@@ -80,6 +117,8 @@ export function Header() {
         </ul>
       </div>
 
+      <div className={open ? 'header__veil is-open' : 'header__veil'} onClick={() => setOpen(false)} />
+
       <div className="header__tools">
         <button type="button" className="header__btn" onClick={toggleTheme} aria-label={t('a11y.theme')}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -94,6 +133,7 @@ export function Header() {
           aria-controls="menu"
           onClick={() => setOpen(!open)}
         >
+          <span className="burger" aria-hidden="true" />
           {t('a11y.menu')}
         </button>
       </div>

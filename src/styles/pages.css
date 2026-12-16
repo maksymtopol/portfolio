@@ -206,7 +206,7 @@
 }
 
 .works__item {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 8px;
 }
 
 .work {
@@ -216,12 +216,17 @@
   cursor: zoom-in;
 }
 
-.work__img {
-  width: 100%;
+.work__frame {
   aspect-ratio: 4 / 3;
-  object-fit: cover;
   margin-bottom: 8px;
   border: 1px solid var(--ink);
+  overflow: hidden;
+}
+
+.work__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .work__name {
@@ -237,7 +242,7 @@
 }
 
 /* a card that was linked to from another page */
-.works__item:target .work__img {
+.works__item:target .work__frame {
   outline: 2px solid var(--c0);
   outline-offset: 3px;
 }

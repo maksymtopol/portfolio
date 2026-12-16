@@ -7,6 +7,7 @@ import './styles/layout.css';
 import './styles/hero.css';
 import './styles/home.css';
 import './styles/pages.css';
+import './styles/motion.css';
 
 // only the dictionary of the page's own language is downloaded
 const dicts = import.meta.glob<{ dict: Dict }>('./i18n/dict/*.ts');

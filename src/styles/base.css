@@ -50,7 +50,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 16px;
+  scroll-padding-top: calc(var(--header) + 16px);
 }
 
 body {
@@ -60,7 +60,8 @@ body {
   font-family: var(--sans);
   font-weight: 500;
   line-height: 1.5;
-  overflow-x: hidden;
+  /* clip, not hidden: body must never become a scroller, the header sticks to the window */
+  overflow-x: clip;
 }
 
 h1,

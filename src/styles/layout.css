@@ -1,5 +1,6 @@
 .header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 5;
   display: flex;
   align-items: center;
@@ -120,8 +121,10 @@
     display: grid;
   }
 
+  /* closed it is clipped away and out of the tab order; motion.css unrolls it */
   .header__panel {
-    display: none;
+    visibility: hidden;
+    clip-path: inset(0 0 100%);
     position: absolute;
     top: 100%;
     left: 0;
@@ -129,14 +132,17 @@
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+    max-height: calc(100dvh - var(--header));
     margin: 0;
     padding: 8px var(--pad) 16px;
+    overflow-y: auto;
     background: var(--paper);
     border-bottom: 1px solid var(--ink);
   }
 
   .header__panel.is-open {
-    display: flex;
+    visibility: visible;
+    clip-path: inset(0);
   }
 
   .header__nav {
@@ -145,8 +151,8 @@
   }
 
   .header__link {
-    padding: 13px 0;
-    font-size: 15px;
+    padding: 15px 0;
+    font-size: 18px;
     border-bottom: 1px solid var(--hair);
   }
 
