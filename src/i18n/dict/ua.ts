@@ -102,11 +102,11 @@ export const dict: Dict = {
   'portfolio.p2.desc':
     'Сайт подкасту з інтерфейсом плеєра, написаним з нуля, - перемотування, вимкнення звуку, шкала, яку можна тягнути, і карусель епізодів під тач.',
   'portfolio.p2.alt': 'Resonator - сайт подкасту з аудіоплеєром',
-  'portfolio.p3.cat': 'Багатосторінковий',
+  'portfolio.p3.cat': 'WordPress + Elementor',
   'portfolio.p3.name': 'Kropp Fitness',
   'portfolio.p3.desc':
-    'Темний сайт фітнес-клубу з п’яти пов’язаних сторінок - лише HTML і CSS, окремі розкладки для планшета й телефона.',
-  'portfolio.p3.alt': 'Kropp Fitness - багатосторінковий фітнес-сайт',
+    'Сайт студії силових тренувань на WordPress і Elementor - програми, тренери, ціни та форма заявки, розкладка під комп’ютер і телефон.',
+  'portfolio.p3.alt': 'Kropp Fitness - темний сайт студії на Elementor',
   'portfolio.p4.cat': 'Журнал',
   'portfolio.p4.name': 'Журнал Henrik',
   'portfolio.p4.desc':
