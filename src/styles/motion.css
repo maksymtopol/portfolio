@@ -107,23 +107,16 @@
     view-transition-name: none;
   }
 
-  [data-switching]::view-transition-old(root) {
-    animation: none;
-  }
-
+  /* Header.tsx moves the circle; the page under it takes the new colours at
+     once instead of fading into them */
+  [data-switching]::view-transition-old(root),
   [data-switching]::view-transition-new(root) {
-    animation: theme-open 0.55s cubic-bezier(0.5, 0, 0.2, 1) both;
-  }
-
-  /* on wide screens Header.tsx moves the circle itself, and the page under it
-     takes the new colours at once instead of fading into them */
-  [data-switching='wide']::view-transition-new(root) {
     animation: none;
   }
 
-  [data-switching='wide'] *,
-  [data-switching='wide'] ::before,
-  [data-switching='wide'] ::after {
+  [data-switching] *,
+  [data-switching] ::before,
+  [data-switching] ::after {
     transition: none !important;
   }
 
@@ -365,15 +358,6 @@
   from {
     opacity: 0;
     transform: translateY(10px);
-  }
-}
-
-@keyframes theme-open {
-  from {
-    clip-path: circle(0 at var(--theme-x) var(--theme-y));
-  }
-  to {
-    clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
   }
 }
 

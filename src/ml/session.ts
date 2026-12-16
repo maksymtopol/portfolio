@@ -112,8 +112,8 @@ class Session {
   private frame = () => {
     this.raf = 0;
     if (!this.playing || document.hidden || this.run.done || !this.anyVisible()) return;
-    // the theme is opening across a wide screen: hold the epoch, keep its frames
-    if (document.documentElement.dataset.switching === 'wide') {
+    // the theme is opening across the screen: hold the epoch, keep its frames
+    if ('switching' in document.documentElement.dataset) {
       this.raf = requestAnimationFrame(this.frame);
       return;
     }

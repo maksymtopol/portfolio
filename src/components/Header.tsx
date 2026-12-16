@@ -19,13 +19,19 @@ function applyTheme() {
 
 let current: ViewTransition | null = null;
 
-// On a wide screen the edge has a long way to go, so it gets more time and an
-// even pace. It is sent past the far corner: the slow end of the easing then
-// falls outside the window instead of creeping through the last pixels.
+// The bigger the window, the longer the edge travels, so the time grows with
+// the distance and the pace looks the same on a phone and on a monitor. The
+// slow start keeps the first frames inside the button; the circle is sent past
+// the far corner, so the slow end falls outside the window.
 function openCircle(x: number, y: number, r: number) {
   document.documentElement.animate(
     { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r * 1.12}px at ${x}px ${y}px)`] },
-    { duration: 900, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'both', pseudoElement: '::view-transition-new(root)' }
+    {
+      duration: 500 + r * 0.19,
+      easing: 'cubic-bezier(0.55, 0, 0.55, 1)',
+      fill: 'both',
+      pseudoElement: '::view-transition-new(root)',
+    }
   );
 }
 
@@ -40,15 +46,11 @@ function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  const wide = window.matchMedia('(min-width: 901px)').matches;
-  root.style.setProperty('--theme-x', `${x}px`);
-  root.style.setProperty('--theme-y', `${y}px`);
-  root.style.setProperty('--theme-r', `${r}px`);
-  root.dataset.switching = wide ? 'wide' : '';
+  root.dataset.switching = '';
 
   const transition = document.startViewTransition(applyTheme);
   current = transition;
-  if (wide) transition.ready.then(() => openCircle(x, y, r), () => {});
+  transition.ready.then(() => openCircle(x, y, r), () => {});
   // a second press cuts the first switch short, only the last one cleans up
   const done = () => {
     if (current === transition) delete root.dataset.switching;
