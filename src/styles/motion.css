@@ -115,6 +115,18 @@
     animation: theme-open 0.55s cubic-bezier(0.5, 0, 0.2, 1) both;
   }
 
+  /* on wide screens Header.tsx moves the circle itself, and the page under it
+     takes the new colours at once instead of fading into them */
+  [data-switching='wide']::view-transition-new(root) {
+    animation: none;
+  }
+
+  [data-switching='wide'] *,
+  [data-switching='wide'] ::before,
+  [data-switching='wide'] ::after {
+    transition: none !important;
+  }
+
   /* blocks settle into place, see motion.ts */
   [data-reveal='wait'] {
     opacity: 0;
