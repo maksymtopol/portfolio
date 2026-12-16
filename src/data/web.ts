@@ -26,7 +26,7 @@ const work = (id: string, n: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8, file: string, live: 
 
 export const WORKS: Work[] = [
   work('delice', 6, 'delice', 'https://delicepaindepices.fr/'),
-  work('kropp', 3, 'kropp', 'https://kroppfitness.infinityfreeapp.com/'),
+  work('kropp', 3, 'kropp-wp', 'https://kroppfitness.infinityfreeapp.com/'),
   work('umbral', 7, 'umbral', 'https://umbral-es.vercel.app'),
   work('corsen', 1, 'corsen', 'https://maksymtopol.github.io/e-commerce/'),
   work('podcast', 2, 'podcast', 'https://maksymtopol.github.io/podcast-site/'),
