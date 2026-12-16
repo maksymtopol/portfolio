@@ -102,11 +102,11 @@ export const dict = {
   'portfolio.p2.desc':
     'Podcast site with a player interface built from scratch - skips, mute, a draggable progress bar and an episode carousel for touch.',
   'portfolio.p2.alt': 'Resonator - podcast site with an audio player',
-  'portfolio.p3.cat': 'Multipage site',
+  'portfolio.p3.cat': 'WordPress + Elementor',
   'portfolio.p3.name': 'Kropp Fitness',
   'portfolio.p3.desc':
-    'Dark fitness club site on five linked pages - HTML and CSS only, with separate layouts for tablet and phone.',
-  'portfolio.p3.alt': 'Kropp Fitness - multipage fitness site',
+    'Strength studio website built in WordPress with Elementor - programs, coaches, pricing and a contact form, laid out for desktop and phone.',
+  'portfolio.p3.alt': 'Kropp Fitness - dark Elementor website for a strength studio',
   'portfolio.p4.cat': 'Magazine theme',
   'portfolio.p4.name': 'Henrik magazine',
   'portfolio.p4.desc':
