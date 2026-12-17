@@ -132,6 +132,11 @@ export const dict = {
   'portfolio.p8.desc':
     'Landing page concept for a quiet German clothing label - large type, hairline rules, plain HTML and CSS without JavaScript, checked from 360 to 1920 px.',
   'portfolio.p8.alt': 'SAUMRUH - minimalist clothing label landing page',
+  'portfolio.p9.cat': 'WordPress + WooCommerce',
+  'portfolio.p9.name': 'Orvale jewelry',
+  'portfolio.p9.desc':
+    'Concept jewelry store on WordPress, WooCommerce and Elementor - catalogue, product pages, cart and checkout with a demo payment.',
+  'portfolio.p9.alt': 'Orvale - jewelry online store',
   'portfolio.case.cat': 'Case study',
   'portfolio.case.name': 'Why I told a client not to build a website',
   'portfolio.case.desc':

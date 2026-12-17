@@ -134,6 +134,11 @@ export const dict: Dict = {
   'portfolio.p8.desc':
     'Concept de landing page pour une marque allemande de vêtements sobres - grande typographie, filets fins, HTML et CSS purs sans JavaScript, testée de 360 à 1920 px.',
   'portfolio.p8.alt': "SAUMRUH - landing page d'une marque de vêtements minimaliste",
+  'portfolio.p9.cat': 'WordPress + WooCommerce',
+  'portfolio.p9.name': 'Bijouterie Orvale',
+  'portfolio.p9.desc':
+    'Boutique de bijoux, projet concept sur WordPress, WooCommerce et Elementor - catalogue, fiches produits, panier et commande avec paiement de démonstration.',
+  'portfolio.p9.alt': 'Orvale - boutique de bijoux en ligne',
   'portfolio.case.cat': 'Étude de cas',
   'portfolio.case.name': "Pourquoi j'ai déconseillé un site à une cliente",
   'portfolio.case.desc':

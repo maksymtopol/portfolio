@@ -132,6 +132,11 @@ export const dict: Dict = {
   'portfolio.p8.desc':
     'Концепт лендинга для спокойного немецкого бренда одежды - крупная типографика, тонкие линии, чистые HTML и CSS без JavaScript, проверен от 360 до 1920 px.',
   'portfolio.p8.alt': 'SAUMRUH - лендинг минималистичного бренда одежды',
+  'portfolio.p9.cat': 'WordPress + WooCommerce',
+  'portfolio.p9.name': 'Украшения Orvale',
+  'portfolio.p9.desc':
+    'Концепт ювелирного магазина на WordPress, WooCommerce и Elementor - каталог, страницы товаров, корзина и оформление заказа с демо-оплатой.',
+  'portfolio.p9.alt': 'Orvale - интернет-магазин украшений',
   'portfolio.case.cat': 'Кейс',
   'portfolio.case.name': 'Почему я посоветовал клиентке не делать сайт',
   'portfolio.case.desc':
