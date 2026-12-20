@@ -23,8 +23,8 @@ let ripple: Ripple | null = null;
 
 // The bigger the window, the longer the edge travels, so the time grows with
 // the distance and the pace looks the same on a phone and on a monitor. The
-// slow start keeps the first frames inside the button; the solid part is sent
-// past the far corner, so the slow end falls outside the window.
+// circle bursts out of the button at once and slows down on the way; the
+// solid part is sent past the far corner, so it never creeps at the end.
 //
 // The circle is moved frame by frame rather than by the clock: when the browser
 // misses a frame, a clock would make the edge leap to catch up, while here it
@@ -39,7 +39,7 @@ const SOLID = 0.6;
 const EDGE = 0.7;
 
 function openCircle(transition: ViewTransition, x: number, y: number, r: number) {
-  const duration = 560 + r * 0.22;
+  const duration = 720 + r * 0.28;
   const full = (r * 1.05) / SOLID;
   const circle = document.documentElement.animate(
     {
@@ -48,7 +48,7 @@ function openCircle(transition: ViewTransition, x: number, y: number, r: number)
     },
     {
       duration,
-      easing: 'cubic-bezier(0.55, 0, 0.55, 1)',
+      easing: 'cubic-bezier(0.1, 0.32, 0.7, 0.9)',
       fill: 'both',
       pseudoElement: '::view-transition-new(root)',
     }

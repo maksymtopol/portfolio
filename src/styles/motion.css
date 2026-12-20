@@ -180,7 +180,8 @@
   .hero__actions,
   .page__title,
   .page__lead {
-    animation: rise 0.7s var(--ease) both;
+    /* not "both": a held last frame would not let ripple.ts move the line */
+    animation: rise 0.7s var(--ease) backwards;
   }
 
   .hero__title > span + span,

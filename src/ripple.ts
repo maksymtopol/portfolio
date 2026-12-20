@@ -3,12 +3,21 @@
 // swings back and comes to rest.
 
 // how fast a block swings, and how soon it calms down (per second)
-const SWING = 17;
-const DECAY = 6.5;
+const SWING = 14.5;
+const DECAY = 5.6;
 // time after which the swing is too small to see, ms
-const TAIL = 750;
-// the button itself stays still, the push grows to full over this distance
-const CALM = 160;
+const TAIL = 880;
+// The press is a blast: next to the button the push is BLAST times stronger
+// and fades to the usual one over REACH. Within CORE it grows from nothing, so
+// the button bursts outwards from its own middle.
+const BLAST = 1.6;
+const REACH = 380;
+const CORE = 90;
+// The blast is sudden: near the button a block is thrown out SNAP of the swing
+// ahead, within a couple of frames. EVEN keeps the throw as far as without it.
+const SNAP = 0.75;
+const SNAP_TIME = 0.014;
+const EVEN = 0.23;
 
 interface Block {
   el: HTMLElement | SVGElement;
@@ -49,7 +58,7 @@ function collect(parent: Element, out: Block[]) {
 }
 
 function isLeaf(el: Element) {
-  if (el instanceof SVGElement || !el.childElementCount) return true;
+  if (el instanceof SVGElement || el.tagName === 'BUTTON' || !el.childElementCount) return true;
   for (const node of el.childNodes) {
     if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) return true;
   }
@@ -90,7 +99,10 @@ export function startRipple(x: number, y: number, reach: number): Ripple {
     const d = Math.hypot(dx, dy);
     if (d < 1 || d >= radii[radii.length - 1]) return [0, 0];
     const age = (now - passedAt(d)) / 1000;
-    const shift = force * Math.min(1, d / CALM) * Math.sin(SWING * age) * Math.exp(-DECAY * age);
+    const close = Math.exp(-d / REACH);
+    const near = Math.min(1, d / CORE) * (1 + (BLAST - 1) * close) * (1 - EVEN * close);
+    const snap = SNAP * close * (1 - Math.exp(-age / SNAP_TIME));
+    const shift = force * near * Math.sin(SWING * age + snap) * Math.exp(-DECAY * age);
     return [(dx / d) * shift, (dy / d) * shift];
   };
 
