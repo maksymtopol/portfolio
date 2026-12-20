@@ -114,6 +114,19 @@
     animation: none;
   }
 
+  /* the circle itself, SOLID in Header.tsx is where it starts to melt */
+  [data-switching]::view-transition-new(root) {
+    mask: radial-gradient(
+        closest-side,
+        #000 60%,
+        rgb(0 0 0 / 0.85) 68%,
+        rgb(0 0 0 / 0.5) 78%,
+        rgb(0 0 0 / 0.15) 89%,
+        transparent
+      )
+      0 0 / 0 0 no-repeat;
+  }
+
   [data-switching] *,
   [data-switching] ::before,
   [data-switching] ::after {

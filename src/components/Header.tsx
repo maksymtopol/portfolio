@@ -2,6 +2,7 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { useSite, type Key } from '../i18n';
 import { watchScroll } from '../motion';
+import { startRipple, type Ripple } from '../ripple';
 import { LANGS, LANG_TAG, pagePath, type Page } from '../site';
 
 function applyTheme() {
@@ -18,21 +19,33 @@ function applyTheme() {
 }
 
 let current: ViewTransition | null = null;
+let ripple: Ripple | null = null;
 
 // The bigger the window, the longer the edge travels, so the time grows with
 // the distance and the pace looks the same on a phone and on a monitor. The
-// slow start keeps the first frames inside the button; the circle is sent past
-// the far corner, so the slow end falls outside the window.
+// slow start keeps the first frames inside the button; the solid part is sent
+// past the far corner, so the slow end falls outside the window.
 //
 // The circle is moved frame by frame rather than by the clock: when the browser
 // misses a frame, a clock would make the edge leap to catch up, while here it
-// simply goes on from where it was.
+// simply goes on from where it was. The ripple behind the edge runs on the same
+// time and goes on for a moment after the circle has covered the window.
 const MAX_STEP = 24;
 
+// The edge is soft: the circle is solid up to SOLID of its radius and melts
+// away from there (the gradient is in motion.css). The ripple starts under
+// EDGE, where the old page is almost gone, so no text is seen twice.
+const SOLID = 0.6;
+const EDGE = 0.7;
+
 function openCircle(transition: ViewTransition, x: number, y: number, r: number) {
-  const duration = 500 + r * 0.19;
+  const duration = 560 + r * 0.22;
+  const full = (r * 1.05) / SOLID;
   const circle = document.documentElement.animate(
-    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r * 1.12}px at ${x}px ${y}px)`] },
+    {
+      maskSize: ['0px 0px', `${full * 2}px ${full * 2}px`],
+      maskPosition: [`${x}px ${y}px`, `${x - full}px ${y - full}px`],
+    },
     {
       duration,
       easing: 'cubic-bezier(0.55, 0, 0.55, 1)',
@@ -42,6 +55,8 @@ function openCircle(transition: ViewTransition, x: number, y: number, r: number)
   );
   circle.pause();
 
+  const wave = startRipple(x, y, r);
+  ripple = wave;
   let time = 0;
   let last = 0;
   const step = (now: number) => {
@@ -52,14 +67,22 @@ function openCircle(transition: ViewTransition, x: number, y: number, r: number)
     }
     if (last) time += Math.min(now - last, MAX_STEP);
     last = now;
-    if (time >= duration) {
-      circle.finish();
+    if (time < duration) circle.currentTime = time;
+    else if (circle.playState !== 'finished') circle.finish();
+    const progress = circle.effect?.getComputedTiming().progress ?? 1;
+    if (wave.move(time, progress * full * EDGE)) {
+      endSwitch();
       return;
     }
-    circle.currentTime = time;
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
+}
+
+function endSwitch() {
+  ripple?.stop();
+  ripple = null;
+  delete document.documentElement.dataset.switching;
 }
 
 // Right after loading the page is still settling in. An entrance that ends
@@ -84,17 +107,23 @@ function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  // a second press in the middle of a ripple starts from a still page
+  ripple?.stop();
+  ripple = null;
   settle();
   root.dataset.switching = '';
 
   const transition = document.startViewTransition(applyTheme);
   current = transition;
-  transition.ready.then(() => openCircle(transition, x, y, r), () => {});
   // a second press cuts the first switch short, only the last one cleans up
-  const done = () => {
-    if (current === transition) delete root.dataset.switching;
-  };
-  transition.finished.then(done, done);
+  transition.ready.then(
+    () => {
+      if (current === transition) openCircle(transition, x, y, r);
+    },
+    () => {
+      if (current === transition) endSwitch();
+    }
+  );
 }
 
 export function Header() {
