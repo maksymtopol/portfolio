@@ -137,6 +137,11 @@ export const dict: Dict = {
   'portfolio.p9.desc':
     'Концепт ювелірного магазину на WordPress, WooCommerce та Elementor - каталог, сторінки товарів, кошик і оформлення замовлення з демо-оплатою.',
   'portfolio.p9.alt': 'Orvale - інтернет-магазин прикрас',
+  'portfolio.p10.cat': 'WordPress + Elementor',
+  'portfolio.p10.name': 'Solea Estates',
+  'portfolio.p10.desc':
+    'Концепт сайту агентства нерухомості в Португалії - об’єкти на продаж, сторінка кожного будинку з галереєю та параметрами, форма запису на перегляд.',
+  'portfolio.p10.alt': 'Solea Estates - сайт агентства нерухомості',
   'portfolio.case.cat': 'Кейс',
   'portfolio.case.name': 'Чому я порадив клієнтці не робити сайт',
   'portfolio.case.desc':
