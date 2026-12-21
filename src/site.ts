@@ -2,6 +2,8 @@ export const ORIGIN = 'https://maksymtopol.com';
 export const EMAIL = 'maksym.prof@gmail.com';
 export const GITHUB = 'https://github.com/maksymtopol';
 export const TELEGRAM = 'https://t.me/maksymtopol';
+export const LINKEDIN = 'https://www.linkedin.com/in/maksym-topol-042093443/';
+export const UPWORK = 'https://www.upwork.com/freelancers/~0107ae9e6947bcaa0a';
 export const SOURCE = 'https://github.com/maksymtopol/portfolio/tree/main/src/ml';
 
 export const LANGS = ['en', 'fr', 'ua', 'ru'] as const;

@@ -74,7 +74,7 @@ export function Contact() {
         <div>
           <PageIntro eyebrow={t('contact.eyebrow')} title={t('contact.title')} lead={t('contact.lead')} />
           <Group index="01" title={t('contact.socialTitle')}>
-            <Channels />
+            <Channels profiles />
           </Group>
         </div>
         <Group index="02" title={t('contact.formTitle')}>

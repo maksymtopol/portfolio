@@ -1,7 +1,8 @@
 import { useSite } from '../i18n';
-import { EMAIL, GITHUB, TELEGRAM } from '../site';
+import { EMAIL, GITHUB, LINKEDIN, TELEGRAM, UPWORK } from '../site';
 
-export function Channels() {
+// profiles: also list LinkedIn and Upwork (contact page only)
+export function Channels({ profiles = false }: { profiles?: boolean }) {
   const { t } = useSite();
   return (
     <ul className="channels">
@@ -23,6 +24,22 @@ export function Channels() {
           <span className="channel__value">@maksymtopol</span>
         </a>
       </li>
+      {profiles && (
+        <>
+          <li>
+            <a className="channel" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+              <span className="mono channel__label">linkedin</span>
+              <span className="channel__value">Maksym Topol</span>
+            </a>
+          </li>
+          <li>
+            <a className="channel" href={UPWORK} target="_blank" rel="noopener noreferrer">
+              <span className="mono channel__label">upwork</span>
+              <span className="channel__value">Maksym T.</span>
+            </a>
+          </li>
+        </>
+      )}
     </ul>
   );
 }
