@@ -170,6 +170,8 @@ export function Header() {
       <a className="header__logo" href={href('index')} aria-label={t('a11y.home')}>
         <img className="header__mark header__mark--light" src="/icons/logo-black.png" alt="" width="40" height="40" />
         <img className="header__mark header__mark--dark" src="/icons/logo-white.png" alt="" width="40" height="40" />
+        {/* snow, seasonal */}
+        <img className="header__hat" src="/icons/santa-hat.svg" alt="" width="22" height="18" />
       </a>
 
       <div className={open ? 'header__panel is-open' : 'header__panel'} id="menu">

@@ -10,6 +10,7 @@ import { Home } from './pages/Home';
 import { Portfolio } from './pages/Portfolio';
 import { Process } from './pages/Process';
 import type { Page } from './site';
+import { startSnow } from './snow'; // snow, seasonal
 
 const PAGE: Record<Page, () => React.JSX.Element> = {
   index: Home,
@@ -25,6 +26,7 @@ export function App({ site }: { site: Site }) {
   const Current = PAGE[site.page];
 
   useEffect(() => startReveal(), []);
+  useEffect(() => startSnow(), []); // snow, seasonal
 
   return (
     <SiteContext.Provider value={site}>
