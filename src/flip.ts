@@ -39,6 +39,24 @@ export function lockFront() {
   document.getElementById('root')!.inert = true;
 }
 
+// Phones scroll the document under an iframe even with overflow: hidden. While
+// the back is open the page is taken out of the flow, held where it was: the
+// document has no height left, so there is nothing to scroll.
+function pin() {
+  const page = document.getElementById('root')!;
+  page.style.top = `${-place}px`;
+  page.style.right = document.body.style.paddingRight;
+  document.documentElement.dataset.flip = 'back';
+}
+
+function unpin() {
+  const page = document.getElementById('root')!;
+  document.documentElement.dataset.flip = 'turning';
+  page.style.removeProperty('top');
+  page.style.removeProperty('right');
+  window.scrollTo({ top: place, behavior: 'instant' });
+}
+
 export function unlockFront() {
   document.getElementById('root')!.inert = false;
   delete document.documentElement.dataset.flip;
@@ -48,9 +66,8 @@ export function unlockFront() {
 
 // resolves once the screen lies still, with no transform left on it
 export async function flip(back: HTMLElement, open: boolean) {
-  const root = document.documentElement;
   const page = document.getElementById('root')!;
-  root.dataset.flip = 'turning';
+  if (!open) unpin();
 
   const options = (duration: number): KeyframeAnimationOptions => ({
     duration,
@@ -71,7 +88,7 @@ export async function flip(back: HTMLElement, open: boolean) {
   }
   await Promise.allSettled(running.map((animation) => animation.finished));
 
-  if (open) root.dataset.flip = 'back';
+  if (open) pin();
   else back.hidden = true;
   running.forEach((animation) => animation.cancel());
   page.style.removeProperty('transform-origin');

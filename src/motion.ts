@@ -68,6 +68,8 @@ export function startReveal(): () => void {
 export function watchScroll(onChange: (away: boolean) => void): () => void {
   let last = window.scrollY;
   const onScroll = () => {
+    // the page is turned over, its position is not the reader's doing
+    if ('flip' in document.documentElement.dataset) return;
     const y = Math.max(0, window.scrollY);
     // small moves are a trembling finger, not a direction
     if (Math.abs(y - last) < 8) return;
