@@ -105,6 +105,8 @@ export function startSnow(): () => void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
   canvas.setAttribute('aria-hidden', 'true');
+  // turns over together with the page, see flip.ts
+  canvas.dataset.front = '';
   // over the page, under the header (z-index 5)
   canvas.style.cssText = 'position:fixed;top:0;left:0;z-index:4;pointer-events:none';
 

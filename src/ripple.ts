@@ -64,7 +64,7 @@ function isLeaf(el: Element) {
   }
   const children = Array.from(el.children);
   // a picture swings together with its frame, a table with its rules
-  if (el.tagName === 'TABLE' || children.every((child) => child.matches('img, canvas'))) return true;
+  if (el.tagName === 'TABLE' || children.every((child) => child.matches('img, canvas, .neuron'))) return true;
   return children.some((child) => child instanceof HTMLElement && getComputedStyle(child).display === 'inline');
 }
 

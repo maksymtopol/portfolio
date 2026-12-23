@@ -1,0 +1,108 @@
+/* The secret button: one more point at the edge of the blue cloud in the output
+   plot. Nothing tells it from the others, it is meant to be hard to find. */
+.neuron {
+  position: absolute;
+  top: 27%;
+  left: 62%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  transform: translate(-50%, -50%);
+  /* the crosshair of the plot: a hand would give the place away */
+  cursor: inherit;
+}
+
+/* drawn like the other points, see mark() in render.ts */
+.neuron::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--c0);
+  border-radius: 50%;
+}
+
+/* a finger needs the 44px, with a mouse they would give the place away */
+@media (hover: hover) and (pointer: fine) {
+  .neuron {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* the back of the page, in the theme of the site */
+.flip {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.flip[hidden] {
+  display: none;
+}
+
+.flip__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header);
+  padding: 6px var(--pad);
+  border-bottom: 1px solid var(--rule);
+}
+
+.flip__line {
+  font-size: clamp(14px, 1.25vw, 16px);
+  line-height: 1.35;
+}
+
+.flip__close {
+  flex: none;
+}
+
+.flip__editor {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 0;
+}
+
+/* the page is held still from the first to the last frame of the back */
+[data-flip] {
+  overflow: hidden;
+}
+
+/* what is seen around the card while it turns */
+[data-flip] body {
+  background: #07090b;
+}
+
+[data-flip] #root {
+  background: var(--paper);
+}
+
+[data-flip='turning'] #root,
+[data-flip='turning'] [data-front],
+[data-flip='turning'] .flip {
+  backface-visibility: hidden;
+}
+
+[data-flip='back'] #root,
+[data-flip='back'] [data-front] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flip__editor {
+    animation: fade 0.3s ease;
+  }
+}

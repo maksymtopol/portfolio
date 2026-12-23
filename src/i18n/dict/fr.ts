@@ -240,6 +240,12 @@ export const dict: Dict = {
   'net.ariaOut':
     "La sortie du réseau sur le plan d'entrée : deux classes de points et la frontière de décision, redessinée après chaque époque.",
 
+  'flip.open': 'Retourner la page et voir le code de ce réseau',
+  'flip.label': 'Le verso de la page',
+  'flip.line': "Tu as trouvé l'envers. Voici comment je suis fait.",
+  'flip.close': 'Revenir au recto',
+  'flip.editor': 'Éditeur Python',
+
   'ml.title': 'Projets ML',
   'ml.lead':
     "Chaque projet est décrit comme une spécification de modèle : quelles données, quelle architecture, quelle métrique. Une fiche n'apparaît que lorsqu'il y a un résultat mesuré à montrer.",

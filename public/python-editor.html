@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0f1317);--ink:light-dark(#14161a,#e9ecef);--soft:light-dark(#5b5e66,#98a1ab);--line:light-dark(#c9c6bf,#30363c);--zone:light-dark(#ebe7de,#171c21);--sun:#ffd43b;--blue:light-dark(#1f5fbf,#7db3ff);--red:light-dark(#b3261e,#ff9a90);--redbg:light-dark(#f3e2d9,#231a1b);--mark:light-dark(#ffe9a0,#4d4318)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* Language and theme come in the address: ?lang=en|fr|uk|ru&theme=dark|light.
+   Without a theme the editor follows the system. */
+const QUERY=new URLSearchParams(location.search);
+const TEXT={
+en:{
+ title:"Python in the browser",
+ code:"Code",
+ result:"Result",
+ stdin:"Answers for input(), one per line",
+ run:"Run",
+ stop:"Stop",
+ editor:"Code editor",
+ loadFail:"Python did not load.",
+ loadFailHint:"Check your connection and press “Run” again.",
+ loading:"Loading Python, about 12 MB. The first time this can take up to a minute.",
+ running:"Running…",
+ packages:"Loading libraries: ",
+ threadError:"Worker error",
+ crashed:"Python crashed and will restart.",
+ crashTitle:"Python crashed",
+ crashHint:"A library may have failed to load, or there was not enough memory. Try again.",
+ error:"Error",
+ atLine:" on line ",
+ otherHint:"Read the message below: it says what exactly Python did not like.",
+ showLine:"Show line ",
+ nothing:"The code ran but printed nothing.",
+ figAlt:"Plot from your code",
+ figFail:"The plot could not be drawn:",
+ tooMuch:"[too much output, the rest is not shown]",
+ hints:{
+  NameError:"Python does not know this name. Check for a typo and that the variable is created above this line.",
+  IndentationError:"The indentation is off. Code inside if, for and def is shifted by 4 spaces, the same across the whole block.",
+  TabError:"The indentation mixes tabs and spaces. Keep only spaces.",
+  SyntaxError:"Python could not read this line. Usually a colon, bracket or quote is missing, sometimes one line above.",
+  TypeError:"The operation does not fit this type. For example, text cannot be added to a number: use int(...) or str(...) first.",
+  ValueError:"The type is right but the value is not. For example, int(\"abc\") cannot become a number.",
+  IndexError:"The list has no such index. Counting starts at 0, and the last index is len(list) - 1.",
+  KeyError:"The dictionary has no such key (or the table has no such column). Check the spelling.",
+  AttributeError:"This object has no such method or property. Check for a typo and the type of the variable.",
+  ZeroDivisionError:"Division by zero. Check the value of the divisor.",
+  ModuleNotFoundError:"This library is not available here. Standard modules, numpy, pandas, matplotlib, scikit-learn, scipy and others work. PyTorch and TensorFlow do not run in the browser.",
+  EOFError:"input() is waiting for an answer, but there are none left. Add them in the field under the code, one per line.",
+  RecursionError:"The function calls itself without stopping. Check the exit condition.",
+  AssertionError:"The assert check failed: the condition after assert is false.",
+ },
+ comments:[
+  "change me: step size",
+  "change me: how many times to learn",
+  "Data: two moons of 150 points each",
+  "Weights of the 2-8-8-1 network: random at first",
+  "probability of class 1",
+  "The error goes backwards: from output to input",
+  "Each weight takes a small step to make the error smaller",
+  "Decision boundary: ask the network at every point of the plane",
+ ]},
+fr:{
+ title:"Python dans le navigateur",
+ code:"Code",
+ result:"Résultat",
+ stdin:"Réponses pour input(), une par ligne",
+ run:"Lancer",
+ stop:"Arrêter",
+ editor:"Éditeur de code",
+ loadFail:"Python ne s’est pas chargé.",
+ loadFailHint:"Vérifie ta connexion et clique encore une fois sur « Lancer ».",
+ loading:"Je charge Python, environ 12 Mo. La première fois, cela peut prendre jusqu’à une minute.",
+ running:"J’exécute…",
+ packages:"Je télécharge les bibliothèques : ",
+ threadError:"Erreur du thread",
+ crashed:"Python a planté et va redémarrer.",
+ crashTitle:"Python a planté",
+ crashHint:"Une bibliothèque ne s’est peut-être pas chargée, ou la mémoire a manqué. Essaie encore.",
+ error:"Erreur",
+ atLine:" à la ligne ",
+ otherHint:"Lis le message ci-dessous : il dit ce qui n’a pas plu à Python.",
+ showLine:"Voir la ligne ",
+ nothing:"Le code s’est exécuté, mais n’a rien affiché.",
+ figAlt:"Graphique de ton code",
+ figFail:"Le graphique n’a pas pu être dessiné :",
+ tooMuch:"[trop de texte, je n’affiche pas la suite]",
+ hints:{
+  NameError:"Python ne connaît pas ce nom. Vérifie l’orthographe et que la variable est créée plus haut.",
+  IndentationError:"L’indentation est décalée. Dans if, for et def, le code est décalé de 4 espaces, pareil dans tout le bloc.",
+  TabError:"L’indentation mélange tabulations et espaces. Garde seulement les espaces.",
+  SyntaxError:"Python n’a pas pu lire la ligne. Le plus souvent, il manque un deux-points, une parenthèse ou un guillemet, parfois à la ligne précédente.",
+  TypeError:"L’opération ne convient pas à ce type. Par exemple, on ne peut pas additionner un texte et un nombre : utilise d’abord int(...) ou str(...).",
+  ValueError:"Le type est bon, mais pas la valeur. Par exemple, int(\"abc\") ne peut pas devenir un nombre.",
+  IndexError:"Cet indice n’existe pas dans la liste. On compte à partir de 0, et le dernier indice est len(liste) - 1.",
+  KeyError:"Cette clé n’existe pas dans le dictionnaire (ou cette colonne dans le tableau). Vérifie l’orthographe.",
+  AttributeError:"Cet objet n’a pas cette méthode ou cette propriété. Vérifie l’orthographe et le type de la variable.",
+  ZeroDivisionError:"Division par zéro. Vérifie la valeur du diviseur.",
+  ModuleNotFoundError:"Cette bibliothèque n’existe pas ici. Les modules standard, numpy, pandas, matplotlib, scikit-learn, scipy et d’autres fonctionnent. PyTorch et TensorFlow ne tournent pas dans le navigateur.",
+  EOFError:"input() attend une réponse, mais il n’y en a plus. Ajoute-les dans le champ sous le code, une par ligne.",
+  RecursionError:"La fonction s’appelle elle-même sans fin. Vérifie la condition d’arrêt.",
+  AssertionError:"Le test assert a échoué : la condition après assert est fausse.",
+ },
+ comments:[
+  "change-moi : taille du pas",
+  "change-moi : nombre de passages",
+  "Données : deux lunes de 150 points chacune",
+  "Poids du réseau 2-8-8-1 : aléatoires au départ",
+  "probabilité de la classe 1",
+  "L'erreur remonte : de la sortie vers l'entrée",
+  "Chaque poids fait un petit pas pour réduire l'erreur",
+  "Frontière de décision : on interroge le réseau en chaque point du plan",
+ ]},
+uk:{
+ title:"Python у браузері",
+ code:"Код",
+ result:"Результат",
+ stdin:"Відповіді для input(), кожна в окремому рядку",
+ run:"Запустити",
+ stop:"Зупинити",
+ editor:"Редактор коду",
+ loadFail:"Python не завантажився.",
+ loadFailHint:"Перевір інтернет і натисни «Запустити» ще раз.",
+ loading:"Завантажую Python, приблизно 12 МБ. Уперше це може тривати до хвилини.",
+ running:"Виконую…",
+ packages:"Завантажую бібліотеки: ",
+ threadError:"Помилка потоку",
+ crashed:"Python упав і перезапуститься.",
+ crashTitle:"Python упав",
+ crashHint:"Можливо, не завантажилася бібліотека або не вистачило пам’яті. Спробуй ще раз.",
+ error:"Помилка",
+ atLine:" у рядку ",
+ otherHint:"Прочитай повідомлення нижче: воно каже, що саме не сподобалося Python.",
+ showLine:"Показати рядок ",
+ nothing:"Код виконався, але нічого не надрукував.",
+ figAlt:"Графік із твого коду",
+ figFail:"Графік не намалювався:",
+ tooMuch:"[виводу забагато, далі не показую]",
+ hints:{
+  NameError:"Python не знає такого імені. Перевір, чи немає одруку і чи змінну створено вище цього рядка.",
+  IndentationError:"Збилися відступи. Усередині if, for і def код зсувають на 4 пробіли, однаково в усьому блоці.",
+  TabError:"У відступах змішані таби й пробіли. Залиш лише пробіли.",
+  SyntaxError:"Python не зміг прочитати рядок. Найчастіше забуто двокрапку, дужку або лапку, іноді рядком вище.",
+  TypeError:"Операція не підходить до цього типу. Наприклад, рядок не можна додати до числа: спершу int(...) або str(...).",
+  ValueError:"Тип правильний, а значення ні. Наприклад, int(\"abc\") не вийде перетворити на число.",
+  IndexError:"Такого номера в списку немає. Нумерація починається з 0, а останній номер дорівнює len(список) - 1.",
+  KeyError:"Такого ключа в словнику (або стовпця в таблиці) немає. Перевір написання.",
+  AttributeError:"Цей об’єкт не має такого методу чи властивості. Перевір, чи немає одруку і який тип у змінній.",
+  ZeroDivisionError:"Ділення на нуль. Перевір, чому дорівнює дільник.",
+  ModuleNotFoundError:"Такої бібліотеки тут немає. Працюють стандартні модулі, numpy, pandas, matplotlib, scikit-learn, scipy та інші. PyTorch і TensorFlow у браузері не запускаються.",
+  EOFError:"input() чекає на відповідь, а відповіді закінчилися. Допиши їх у полі під кодом, кожну в окремому рядку.",
+  RecursionError:"Функція викликає саму себе без зупинки. Перевір умову виходу.",
+  AssertionError:"Перевірка assert не пройшла: умова після assert виявилася хибною.",
+ },
+ comments:[
+  "зміни мене: розмір кроку",
+  "зміни мене: скільки разів вчитися",
+  "Дані: два півмісяці по 150 точок",
+  "Ваги мережі 2-8-8-1: спочатку випадкові",
+  "ймовірність класу 1",
+  "Помилка йде назад: від виходу до входу",
+  "Кожна вага робить маленький крок, щоб помилка зменшилась",
+  "Межа рішення: питаємо мережу в кожній точці поля",
+ ]},
+ru:{
+ title:"Питон в браузере",
+ code:"Код",
+ result:"Результат",
+ stdin:"Ответы для input(), каждый на своей строке",
+ run:"Запустить",
+ stop:"Остановить",
+ editor:"Редактор кода",
+ loadFail:"Python не загрузился.",
+ loadFailHint:"Проверь интернет и нажми «Запустить» ещё раз.",
+ loading:"Загружаю Python, примерно 12 МБ. В первый раз это может занять до минуты.",
+ running:"Выполняю…",
+ packages:"Качаю библиотеки: ",
+ threadError:"Ошибка потока",
+ crashed:"Python упал и перезапустится.",
+ crashTitle:"Python упал",
+ crashHint:"Возможно, не загрузилась библиотека или не хватило памяти. Попробуй ещё раз.",
+ error:"Ошибка",
+ atLine:" в строке ",
+ otherHint:"Прочитай сообщение ниже: оно говорит, что именно не понравилось Python.",
+ showLine:"Показать строку ",
+ nothing:"Код выполнился, но ничего не напечатал.",
+ figAlt:"График из твоего кода",
+ figFail:"График не нарисовался:",
+ tooMuch:"[вывода слишком много, дальше не показываю]",
+ hints:{
+  NameError:"Python не знает такого имени. Проверь опечатку и то, что переменная создана выше этой строки.",
+  IndentationError:"Сбились отступы. Внутри if, for и def код сдвигают на 4 пробела, одинаково во всём блоке.",
+  TabError:"В отступах смешаны табы и пробелы. Оставь только пробелы.",
+  SyntaxError:"Python не смог прочитать строку. Чаще всего забыто двоеточие, скобка или кавычка, иногда строкой выше.",
+  TypeError:"Операция не подходит к этому типу. Например, строку нельзя сложить с числом: сначала int(...) или str(...).",
+  ValueError:"Тип верный, а значение нет. Например, int(\"abc\") не получится превратить в число.",
+  IndexError:"Такого номера в списке нет. Нумерация идёт с 0, а последний номер равен len(список) - 1.",
+  KeyError:"Такого ключа в словаре (или столбца в таблице) нет. Проверь написание.",
+  AttributeError:"У этого объекта нет такого метода или свойства. Проверь опечатку и что за тип в переменной.",
+  ZeroDivisionError:"Деление на ноль. Проверь, чему равен делитель.",
+  ModuleNotFoundError:"Такой библиотеки здесь нет. Работают стандартные модули, numpy, pandas, matplotlib, scikit-learn, scipy и другие. PyTorch и TensorFlow в браузере не запускаются.",
+  EOFError:"input() ждёт ответ, а ответы закончились. Допиши их в поле под кодом, каждый на своей строке.",
+  RecursionError:"Функция вызывает саму себя без остановки. Проверь условие выхода.",
+  AssertionError:"Проверка assert не прошла: условие после assert оказалось ложным.",
+ },
+ comments:[
+  "поменяй меня: размер шага",
+  "поменяй меня: сколько раз учиться",
+  "Данные: два полумесяца по 150 точек",
+  "Веса сети 2-8-8-1: сначала случайные",
+  "вероятность класса 1",
+  "Ошибка идёт назад: от выхода к входу",
+  "Каждый вес делает маленький шаг, чтобы ошибка стала меньше",
+  "Граница решения: спрашиваем сеть в каждой точке поля",
+ ]},
+};
+const LANG=TEXT[QUERY.get('lang')]?QUERY.get('lang'):'en',T=TEXT[LANG];
+document.documentElement.lang=LANG;document.title=T.title;
+if(/^(dark|light)$/.test(QUERY.get('theme')))document.documentElement.dataset.theme=QUERY.get('theme');
+</script>
+</head>
+<body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#ed{border-bottom:1px solid var(--line)}
+.CodeMirror{height:58vh;min-height:230px;font:15px/1.55 "JetBrains Mono",ui-monospace,monospace;background:var(--bg);color:var(--ink)}
+.CodeMirror-gutters{background:var(--zone);border-right:1px solid var(--line)}
+.CodeMirror-linenumber{color:var(--soft)}.CodeMirror-cursor{border-left:2px solid var(--ink)}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:light-dark(#cfe0fa,#2f4568)}
+.CodeMirror .cm-keyword,.CodeMirror .cm-builtin{color:var(--blue)}.CodeMirror .cm-keyword{font-weight:600}
+.CodeMirror .cm-string{color:light-dark(#8a4b00,#ffcf70)}.CodeMirror .cm-number{color:light-dark(#8b1f7a,#f0a3e2)}
+.CodeMirror .cm-comment{color:var(--soft)}.CodeMirror .cm-def{color:var(--ink);font-weight:600}
+.CodeMirror .cm-variable,.CodeMirror .cm-variable-2,.CodeMirror .cm-property,.CodeMirror .cm-operator{color:inherit}
+.bad{background:var(--redbg)}
+#in{padding:10px 16px;border-bottom:1px solid var(--line)}
+#in label{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+#stdin{width:100%;min-height:66px;padding:8px 10px;font:16px/1.4 "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;resize:vertical}
+/* over the code in its top corner; on a phone it stays there while the page scrolls */
+.go{position:fixed;top:12px;right:14px;z-index:5}
+/* like in a player: a triangle starts the code, a square stops it, and the ring turns while Python is busy */
+#run{position:relative;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--bg) 45%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:var(--ink);transition:color .2s,border-color .2s,transform .2s}
+#run svg{grid-area:1/1;width:20px;height:20px;fill:currentColor;opacity:.8;transition:opacity .2s,transform .2s}
+#run .sq,#run.stop .tri{opacity:0;transform:scale(.4)}
+#run.stop .sq{opacity:.8;transform:none}
+#run::after{content:'';position:absolute;inset:-1px;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--blue);opacity:0}
+#run.stop::after{opacity:1;animation:spin .9s linear infinite}
+#run:active{transform:scale(.94)}
+@media(hover:hover){#run:hover{color:var(--blue);border-color:currentColor}#run.stop:hover{color:var(--red);border-color:var(--line)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+#state{margin:0 0 14px;font-size:13px;font-weight:300;line-height:1.5;letter-spacing:.01em;color:var(--soft)}
+#state:empty{display:none}
+#res{padding:16px;scroll-margin-top:0}
+#out{margin:0;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow-y:auto}
+#figs img{display:block;width:100%;max-width:640px;margin-top:14px;border-radius:6px;background:#fff}
+/* a note in the margin: a thin red rule and light type, no box */
+#err{margin-top:18px;padding:2px 0 2px 18px;border-left:1px solid var(--red);max-width:60ch}
+#out:empty+#err{margin-top:0}
+#err b{display:block;font-size:15px;font-weight:400;letter-spacing:-.005em;color:var(--ink)}
+#err p{margin:6px 0 0;font-size:14px;font-weight:300;line-height:1.6;color:var(--soft)}
+#err pre{margin:12px 0 0;font:300 12.5px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--red);white-space:pre-wrap;overflow-wrap:anywhere}
+#err button{min-height:44px;margin-top:2px;padding:0;background:none;border:0;border-radius:2px;font-size:13px;font-weight:400;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+@media(hover:hover){#err button:hover{text-decoration-color:currentColor}}
+@media(min-width:900px){
+ main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:100vh;min-height:480px}
+ .left{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+ #ed{flex:1;min-height:0}.CodeMirror{height:100%}
+ #res{overflow-y:auto}.go{position:absolute}
+}
+</style>
+<main>
+  <section class="left" id="left">
+    <div id="ed"></div>
+    <div id="in" hidden>
+      <label for="stdin" id="ask"></label>
+      <textarea id="stdin" spellcheck="false" autocapitalize="off"></textarea>
+    </div>
+    <div class="go"><button id="run"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.9v14.2a1 1 0 0 0 1.5.86l11.6-7.1a1 1 0 0 0 0-1.72L9.5 4.04A1 1 0 0 0 8 4.9z"/></svg><svg class="sq" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button></div>
+  </section>
+  <section id="res">
+    <p id="state" role="status"></p>
+    <pre id="out" tabindex="0"></pre>
+    <div id="err" hidden></div>
+    <div id="figs"></div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const PY='https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
+
+const code=c=>`import numpy as np
+import matplotlib.pyplot as plt
+
+# =====================================
+lr = 0.5        # ${c[0]}
+epochs = 1500   # ${c[1]}
+# =====================================
+
+# ${c[2]}
+rng = np.random.default_rng(42)
+a = rng.uniform(0, np.pi, 150)
+b = rng.uniform(0, np.pi, 150)
+top = np.c_[np.cos(a), np.sin(a)]
+bottom = np.c_[1 - np.cos(b), 0.5 - np.sin(b)]
+X = np.vstack([top, bottom]) + rng.normal(0, 0.15, (300, 2))
+X = (X - X.mean(axis=0)) / X.std(axis=0)
+y = np.r_[np.zeros(150), np.ones(150)].reshape(-1, 1)
+
+# ${c[3]}
+W1, b1 = rng.normal(0, 0.7, (2, 8)), np.zeros(8)
+W2, b2 = rng.normal(0, 0.35, (8, 8)), np.zeros(8)
+W3, b3 = rng.normal(0, 0.35, (8, 1)), np.zeros(1)
+
+def forward(X):
+    h1 = np.tanh(X @ W1 + b1)
+    h2 = np.tanh(h1 @ W2 + b2)
+    p = 1 / (1 + np.exp(-(h2 @ W3 + b3)))   # ${c[4]}
+    return h1, h2, p
+
+for epoch in range(epochs + 1):
+    h1, h2, p = forward(X)
+    if epoch % max(1, epochs // 10) == 0:
+        q = np.clip(p, 1e-7, 1 - 1e-7)
+        loss = -np.mean(y * np.log(q) + (1 - y) * np.log(1 - q))
+        acc = np.mean((p > 0.5) == y)
+        print(f"epoch {epoch:5d}   loss {loss:.3f}   accuracy {acc:.1%}")
+
+    # ${c[5]}
+    d3 = (p - y) / len(X)
+    d2 = (d3 @ W3.T) * (1 - h2 ** 2)
+    d1 = (d2 @ W2.T) * (1 - h1 ** 2)
+
+    # ${c[6]}
+    W3 -= lr * h2.T @ d3;  b3 -= lr * d3.sum(axis=0)
+    W2 -= lr * h1.T @ d2;  b2 -= lr * d2.sum(axis=0)
+    W1 -= lr * X.T @ d1;   b1 -= lr * d1.sum(axis=0)
+
+# ${c[7]}
+gx, gy = np.meshgrid(np.linspace(-2.7, 2.7, 200), np.linspace(-2.7, 2.7, 200))
+zone = forward(np.c_[gx.ravel(), gy.ravel()])[2].reshape(gx.shape)
+plt.figure(figsize=(5, 5))
+plt.contourf(gx, gy, zone, levels=20, cmap="coolwarm", alpha=0.6)
+plt.contour(gx, gy, zone, levels=[0.5], colors="black")
+plt.scatter(X[:, 0], X[:, 1], c=y.ravel(), cmap="coolwarm", edgecolors="black", s=20)
+plt.title("2-8-8-1")
+plt.show()
+`;
+const START=code(T.comments);
+const HINTS=T.hints;
+
+$('left').setAttribute('aria-label',T.code);$('res').setAttribute('aria-label',T.result);$('ask').textContent=T.stdin;const name=s=>{$('run').setAttribute('aria-label',s);$('run').title=s};name(T.run);
+
+/* ---------- Python живёт в отдельном потоке, поэтому его можно остановить ---------- */
+const WORKER=`
+const BOOT=${JSON.stringify(`
+import sys, io, os, traceback, base64, warnings, types
+os.environ["MPLBACKEND"] = "AGG"
+warnings.filterwarnings("ignore", message=".*non-interactive.*")
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
+def _run(code, stdin):
+    r = {"err": None, "figs": [], "vars": []}
+    ns = {"__name__": "__main__"}
+    lines = iter(stdin.split("\\n") if stdin else [])
+    def _input(prompt=""):
+        try: a = next(lines)
+        except StopIteration: raise EOFError("input()") from None
+        print(str(prompt) + a)
+        return a
+    ns["input"] = _input
+    if "matplotlib.pyplot" in sys.modules: sys.modules["matplotlib.pyplot"].close("all")
+    try:
+        exec(compile(code, "code.py", "exec"), ns)
+    except SystemExit: pass
+    except BaseException as e:
+        line = None
+        if isinstance(e, SyntaxError) and e.filename == "code.py": line = e.lineno
+        else:
+            for f in traceback.extract_tb(e.__traceback__):
+                if f.filename == "code.py": line = f.lineno
+        kind = type(e).__name__
+        base = next((c.__name__ for c in type(e).__mro__), kind)
+        r["err"] = {"kind": kind, "bases": [c.__name__ for c in type(e).__mro__], "msg": (e.msg if isinstance(e, SyntaxError) else str(e))[:1500], "line": line}
+    sys.stdout.flush(); sys.stderr.flush()
+    plt = sys.modules.get("matplotlib.pyplot")
+    if plt:
+        for n in plt.get_fignums()[:12]:
+            b = io.BytesIO()
+            try:
+                plt.figure(n).savefig(b, format="png", dpi=130, bbox_inches="tight")
+                r["figs"].append(base64.b64encode(b.getvalue()).decode())
+            except Exception as e: print(${JSON.stringify(T.figFail)}, e)
+        plt.close("all")
+    for k, v in list(ns.items()):
+        if k.startswith("_") or k == "input" or isinstance(v, (types.ModuleType, types.FunctionType, types.BuiltinFunctionType, type)): continue
+        try:
+            t = type(v).__name__
+            size = getattr(v, "shape", None)
+            if size is not None: t += ", форма " + str(tuple(size))
+            elif hasattr(v, "__len__"): t += ", длина " + str(len(v))
+            s = repr(v)
+            r["vars"].append([k, t, s if len(s) < 160 else s[:160] + "…"])
+        except Exception: pass
+        if len(r["vars"]) >= 40: break
+    import json
+    return json.dumps(r)
+`)};
+const T=${JSON.stringify({packages:T.packages,running:T.running,tooMuch:T.tooMuch})};
+let py,run,buf='',sent=0,last=0;
+const LIMIT=200000;
+const flush=()=>{if(buf){postMessage({t:'out',s:buf});buf=''}last=Date.now()};
+const pipe=()=>{const d=new TextDecoder();return{write(b){if(sent<LIMIT){const s=d.decode(b,{stream:true});sent+=s.length;buf+=s;if(sent>=LIMIT)buf+='\\n'+T.tooMuch+'\\n'}
+ if(Date.now()-last>80)flush();return b.length}}};
+const boot=(async()=>{importScripts('${PY}pyodide.js');py=await loadPyodide({indexURL:'${PY}'});
+ py.setStdout(pipe());py.setStderr(pipe());py.runPython(BOOT);run=py.globals.get('_run');postMessage({t:'ready'})})();
+boot.catch(e=>postMessage({t:'dead',s:String(e&&e.message||e)}));
+onmessage=async({data})=>{try{await boot}catch{return}
+ try{sent=0;buf='';
+  await py.loadPackagesFromImports(data.code,{messageCallback:m=>{if(/^Loading/.test(m))postMessage({t:'state',s:T.packages+m.slice(8)})},errorCallback(){}}).catch(e=>{if(!/SyntaxError|IndentationError|TabError/.test(e))throw e});
+  postMessage({t:'state',s:T.running});
+  const t=performance.now(),r=JSON.parse(run(data.code,data.stdin));flush();
+  postMessage({t:'done',r,ms:performance.now()-t})
+ }catch(e){flush();postMessage({t:'crash',s:String(e&&e.message||e)})}};
+`;
+
+let w=null,ready=false,busy=false,bad=null;
+/* kept while the visitor changes the language; a reload of the page clears it, see FlipSide.tsx */
+const store={get(k,d){try{return JSON.parse(sessionStorage.getItem('pyed-'+k))??d}catch{return d}},set(k,v){try{sessionStorage.setItem('pyed-'+k,JSON.stringify(v))}catch{}}};
+const say=s=>{$('state').textContent=s};
+
+const cm=CodeMirror($('ed'),{mode:'python',lineNumbers:true,indentUnit:4,matchBrackets:true,autoCloseBrackets:true,
+ extraKeys:{Tab:c=>c.somethingSelected()?c.indentSelection('add'):c.replaceSelection('    ','end'),'Shift-Tab':c=>c.indentSelection('subtract'),
+ 'Ctrl-Enter':()=>go(),'Cmd-Enter':()=>go()}});
+cm.getInputField().setAttribute('aria-label',T.editor);
+
+const clearBad=()=>{if(bad!=null){cm.removeLineClass(bad,'background','bad');bad=null}};
+const needIn=()=>{$('in').hidden=!/\binput\s*\(/.test(cm.getValue())};
+const clean=()=>{$('out').textContent='';$('figs').innerHTML='';$('err').hidden=true;clearBad()};
+
+/* only changed code is kept: untouched, it follows the language of the site */
+const keep=()=>store.set('code-mine',cm.getValue()===START?null:cm.getValue());
+cm.on('change',(c,e)=>{if(e.origin!=='setValue'){keep();clearBad()}needIn()});
+$('stdin').oninput=()=>store.set('in-mine',$('stdin').value);
+const setBusy=b=>{busy=b;name(b?T.stop:T.run);$('run').classList.toggle('stop',b)};
+const halt=()=>{w?.terminate();w=null;ready=false;setBusy(false);say('')};
+const failed=s=>{w?.terminate();w=null;ready=false;setBusy(false);say('');showErr(T.loadFail,T.loadFailHint,s)};
+const showErr=(title,hint,raw,line)=>{const e=$('err');e.hidden=false;e.innerHTML='<b></b><p></p><pre></pre>';
+ e.children[0].textContent=title;e.children[1].textContent=hint;e.children[2].textContent=raw;
+ if(line&&line<=cm.lineCount()){bad=cm.addLineClass(line-1,'background','bad');const b=document.createElement('button');b.textContent=T.showLine+line;
+  b.onclick=()=>{cm.scrollIntoView({line:line-1,ch:0},80);$('ed').scrollIntoView({block:'start'});cm.setCursor(line-1,1e4);cm.focus()};e.append(b)}};
+
+const start=()=>{const url=URL.createObjectURL(new Blob([WORKER],{type:'text/javascript'}));const me=w=new Worker(url);
+ me.onerror=e=>{if(me===w)failed(e.message||T.threadError)};
+ me.onmessage=({data:d})=>{if(me!==w)return;
+  if(d.t==='ready'){ready=true;if(!busy)say('')}
+  else if(d.t==='state')say(d.s);
+  else if(d.t==='out'){const o=$('out'),end=o.scrollHeight-o.scrollTop-o.clientHeight<40;o.append(d.s);if(end)o.scrollTop=o.scrollHeight}
+  else if(d.t==='dead')failed(d.s);
+  else if(d.t==='crash'){halt();say(T.crashed);showErr(T.crashTitle,T.crashHint,d.s.slice(-600))}
+  else if(d.t==='done')finish(d.r,d.ms)}};
+
+const finish=(r,ms)=>{setBusy(false);
+ if(r.err){const k=r.err.bases.find(b=>HINTS[b]);showErr(T.error+(r.err.line?T.atLine+r.err.line:''),HINTS[k]||T.otherHint,r.err.kind+(r.err.msg?': '+r.err.msg:''),r.err.line);say('')}
+ else{say('');if(!$('out').textContent&&!r.figs.length)$('out').textContent=T.nothing}
+ for(const f of r.figs){const i=new Image;i.alt=T.figAlt;i.src='data:image/png;base64,'+f;$('figs').append(i)}
+ if(innerWidth<900){document.activeElement?.blur?.();$('res').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+
+const go=()=>{if(busy)return;clean();setBusy(true);if(!w)start();
+ say(ready?T.running:T.loading);
+ w.postMessage({code:cm.getValue(),stdin:$('stdin').value})};
+$('run').onclick=()=>busy?halt():go();
+
+cm.setValue(store.get('code-mine',START));cm.clearHistory();$('stdin').value=store.get('in-mine','');needIn();
+
+/* the page around cannot hear keys pressed in here */
+if(parent!==window)addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing)parent.postMessage({type:'editor:escape'},location.origin)});
+}
+</script>
+</body>
+</html>

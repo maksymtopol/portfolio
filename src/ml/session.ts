@@ -19,6 +19,8 @@ class Session {
   readonly isStatic = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   private playing = true;
+  // the page is turned over: the run waits, its status stays as it was
+  private held = false;
   private raf = 0;
   private slow = false;
   private views = new Map<Element, View>();
@@ -75,6 +77,11 @@ class Session {
     this.wake();
   }
 
+  hold(on: boolean): void {
+    this.held = on;
+    this.wake();
+  }
+
   retrain(): void {
     this.run = new Run((Math.random() * 1e9) | 0);
     this.playing = true;
@@ -111,7 +118,7 @@ class Session {
 
   private frame = () => {
     this.raf = 0;
-    if (!this.playing || document.hidden || this.run.done || !this.anyVisible()) return;
+    if (!this.playing || this.held || document.hidden || this.run.done || !this.anyVisible()) return;
     // the theme is opening across the screen: hold the epoch, keep its frames
     if ('switching' in document.documentElement.dataset) {
       this.raf = requestAnimationFrame(this.frame);

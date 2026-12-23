@@ -4,6 +4,7 @@ import { CONFIG } from '../ml/engine';
 import { bindReadouts } from '../ml/readouts';
 import { drawField, drawTile, layoutEdges, updateEdges, type FieldView } from '../ml/render';
 import { getSession, useRunStatus, type Draw } from '../ml/session';
+import { FlipSide } from './FlipSide';
 import { RunControls } from './RunControls';
 
 const SIZES = CONFIG.sizes;
@@ -32,6 +33,8 @@ export function Hero() {
     const netEl = net.current!;
     const svg = edges.current!;
     const out = field.current!;
+    // the secret point lies over the canvas and must not cut the crosshair off
+    const unit = out.parentElement!;
     const probeEl = probeOut.current!;
 
     const layers = SIZES.map((_, l) => Array.from(netEl.querySelectorAll(`[data-layer="${l}"] .unit`)));
@@ -81,16 +84,16 @@ export function Hero() {
       probe = null;
       draw(session.run, session.pal);
     };
-    out.addEventListener('pointermove', ask);
-    out.addEventListener('pointerdown', ask);
-    out.addEventListener('pointerleave', leave);
+    unit.addEventListener('pointermove', ask);
+    unit.addEventListener('pointerdown', ask);
+    unit.addEventListener('pointerleave', leave);
 
     return () => {
       detach();
       resize.disconnect();
-      out.removeEventListener('pointermove', ask);
-      out.removeEventListener('pointerdown', ask);
-      out.removeEventListener('pointerleave', leave);
+      unit.removeEventListener('pointermove', ask);
+      unit.removeEventListener('pointerdown', ask);
+      unit.removeEventListener('pointerleave', leave);
     };
     // t never changes while a page is open (a new language is a new page),
     // so the instruments are wired once
@@ -174,6 +177,7 @@ export function Hero() {
                 {last ? (
                   <div className="unit unit--out">
                     <canvas ref={field} role="img" aria-label={t('net.ariaOut')} />
+                    <FlipSide />
                   </div>
                 ) : (
                   Array.from({ length: n }, (_, j) => (

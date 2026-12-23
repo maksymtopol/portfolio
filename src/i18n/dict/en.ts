@@ -238,6 +238,12 @@ export const dict = {
   'net.ariaOut':
     "The network's output over the input plane: two classes of points and the decision boundary, redrawn after every epoch.",
 
+  'flip.open': 'Turn the page over and see the code of this network',
+  'flip.label': 'The back of the page',
+  'flip.line': 'You found the other side. This is how I work.',
+  'flip.close': 'Turn the page back',
+  'flip.editor': 'Python editor',
+
   'ml.title': 'ML projects',
   'ml.lead':
     'Every project is written up as a model specification: what data, what architecture, what metric. A card appears only when there is something measured to show.',
