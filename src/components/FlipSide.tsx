@@ -96,8 +96,12 @@ export function FlipSide() {
           <section className="flip" ref={back} aria-label={t('flip.label')} hidden={!open && !busy.current}>
             <header className="flip__bar">
               <p className="flip__line">{t('flip.line')}</p>
-              <button type="button" className="header__btn flip__close" ref={close} onClick={hide} aria-label={t('flip.close')}>
-                <span aria-hidden="true">{'</>'}</span>
+              <button type="button" className="flip__close" ref={close} onClick={hide} aria-label={t('flip.close')}>
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                  <path className="flip__lt" d="M8 7l-5 5 5 5" />
+                  <path className="flip__slash" d="M13.5 6l-3 12" />
+                  <path className="flip__gt" d="M16 7l5 5-5 5" />
+                </svg>
               </button>
             </header>
             {editor && (

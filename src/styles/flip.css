@@ -66,8 +66,63 @@
   line-height: 1.35;
 }
 
+/* a pair to the play button of the editor */
 .flip__close {
   flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.flip__close path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.flip__slash {
+  transform-origin: center;
+}
+
+/* the brackets pass through each other and meet as a cross */
+.flip__close:focus-visible .flip__lt {
+  transform: translateX(9px);
+}
+
+.flip__close:focus-visible .flip__gt {
+  transform: translateX(-9px);
+}
+
+.flip__close:focus-visible .flip__slash {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.3);
+}
+
+@media (hover: hover) {
+  .flip__close:hover {
+    border-color: var(--ink);
+  }
+
+  .flip__close:hover .flip__lt {
+    transform: translateX(9px);
+  }
+
+  .flip__close:hover .flip__gt {
+    transform: translateX(-9px);
+  }
+
+  .flip__close:hover .flip__slash {
+    opacity: 0;
+    transform: rotate(60deg) scale(0.3);
+  }
 }
 
 .flip__editor {
@@ -114,6 +169,22 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .flip__close {
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s var(--ease);
+  }
+
+  .flip__close:active {
+    transform: scale(0.94);
+  }
+
+  .flip__close path {
+    transition:
+      transform 0.45s var(--ease),
+      opacity 0.2s ease;
+  }
+
   .flip__editor {
     animation: fade 0.3s ease;
   }
