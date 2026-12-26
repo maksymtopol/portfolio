@@ -133,6 +133,8 @@ export function startDrift(footer: HTMLElement): Drift | null {
   let snow = Float32Array.from(saved?.snow ?? []);
   // snow that has landed but not sunk in yet
   let fresh = new Float32Array(snow.length);
+  // the full drift, column by column
+  let shape = new Float32Array(snow.length);
   let balls: Ball[] = saved?.balls ?? [];
   let grains: Grain[] = [];
   let w = 0;
@@ -161,7 +163,7 @@ export function startDrift(footer: HTMLElement): Drift | null {
     const x = i * COL;
     const wave = 0.74 + 0.16 * Math.sin(x * 0.011 + 1) + 0.1 * Math.sin(x * 0.037);
     const end = Math.min(x, (snow.length - 1) * COL - x);
-    const rise = Math.min(1, end / 70);
+    const rise = Math.min(1, end / 80);
     return DEEP * wave * (0.12 + 0.88 * rise * rise * (3 - 2 * rise));
   };
   const column = (x: number) => Math.floor((x - left) / COL);
@@ -189,10 +191,13 @@ export function startDrift(footer: HTMLElement): Drift | null {
 
   // snow that comes from above: a low soft mound that shows gradually
   const drop = (area: number, x: number, wide: number) => {
-    for (let i = -wide; i <= wide; i++) {
-      const at = clamp(column(x) + i, 0, snow.length - 1);
-      fresh[at] += (area * (wide + 1 - Math.abs(i))) / ((wide + 1) ** 2 * COL);
-    }
+    const middle = clamp(column(x), 0, snow.length - 1);
+    // near an end the columns that exist share the whole of it
+    const from = Math.max(0, middle - wide);
+    const to = Math.min(snow.length - 1, middle + wide);
+    let parts = 0;
+    for (let i = from; i <= to; i++) parts += wide + 1 - Math.abs(i - middle);
+    for (let i = from; i <= to; i++) fresh[i] += (area * (wide + 1 - Math.abs(i - middle))) / (parts * COL);
   };
 
   // takes everything above the floor between two points, returns how much
@@ -400,12 +405,12 @@ export function startDrift(footer: HTMLElement): Drift | null {
   const settle = (dt: number) => {
     const rate = top < window.innerHeight ? GROW.seen : GROW.unseen;
     let room = 0;
-    for (let i = 0; i < snow.length; i++) room += (natural(i) - snow[i] - fresh[i]) * COL;
+    for (let i = 0; i < snow.length; i++) room += (shape[i] - snow[i] - fresh[i]) * COL;
     for (const ball of balls) room -= ball.mass;
     for (const g of grains) room -= g.mass;
     full = room <= 0;
     for (let i = 0; i < snow.length; i++) {
-      const limit = natural(i);
+      const limit = shape[i];
       if (!full && snow[i] < limit) snow[i] = Math.min(limit, snow[i] + rate * dt);
       const sunk = fresh[i] * Math.min(1, SOFT * dt);
       fresh[i] -= sunk;
@@ -424,15 +429,17 @@ export function startDrift(footer: HTMLElement): Drift | null {
     }
     const round = Math.min(0.2, (ROUND / COL ** 2) * dt);
     for (let i = 1; i < snow.length; i++) {
-      const flow = (snow[i] - snow[i - 1]) * round;
+      // towards the shape of the drift and not to a flat layer, which would
+      // creep to the ends and trickle off them
+      const flow = (snow[i] / shape[i] - snow[i - 1] / shape[i - 1]) * Math.min(shape[i], shape[i - 1]) * round;
       snow[i] -= flow;
       snow[i - 1] += flow;
     }
     for (const [i, dir] of [[0, -1], [snow.length - 1, 1]]) {
       // sliding snow leaves the ledge in its own way, see slip
-      if (slide || snow[i] <= 7) continue;
-      spill((snow[i] - 7) * COL * 4, dir);
-      snow[i] = 7;
+      if (slide || snow[i] <= 10) continue;
+      spill((snow[i] - 10) * COL * 4, dir);
+      snow[i] = 10;
     }
   };
 
@@ -742,8 +749,9 @@ export function startDrift(footer: HTMLElement): Drift | null {
     left = pad;
     right = w - pad;
     snow = new Float32Array(Math.max(2, Math.ceil((right - left) / COL)));
+    shape = snow.map((_, i) => natural(i));
     for (let i = 0; i < snow.length; i++) {
-      snow[i] = old.length ? old[Math.floor((i / snow.length) * old.length)] : natural(i) * START;
+      snow[i] = old.length ? old[Math.floor((i / snow.length) * old.length)] : shape[i] * START;
     }
     fresh = new Float32Array(snow.length);
     for (const ball of balls) {
@@ -830,7 +838,7 @@ export function startDrift(footer: HTMLElement): Drift | null {
       const surface = top - depth(x);
       if (from > surface || to < surface) return false;
       const at = column(x);
-      if (!full && snow[at] < natural(at) * 1.2) drop(flake, x, 7);
+      if (!full && snow[at] + fresh[at] < shape[at] * 1.2) drop(flake, x, 7);
       return true;
     },
     paint,

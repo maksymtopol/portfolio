@@ -193,7 +193,8 @@ export function startSnow(): () => void {
       f.vy *= calm;
       f.x = wrap(f.x + (wind * (0.4 + f.depth) + f.vx) * dt, -30, w + 30);
       const y = f.y + (16 + f.depth * 38 + f.vy) * dt - moved * f.depth * 0.3;
-      if (drift?.land(f.x + Math.sin(now * 0.7 + f.phase) * (6 + f.depth * 12), f.y, y)) {
+      // the crystals are in the foreground and fly on past the drift
+      if (!f.kind && drift?.land(f.x + Math.sin(now * 0.7 + f.phase) * (6 + f.depth * 12), f.y, y)) {
         f.x = Math.random() * w;
         f.y = -20;
       } else {
