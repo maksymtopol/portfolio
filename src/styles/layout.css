@@ -262,6 +262,43 @@ main {
   padding: 28px var(--pad) 36px;
 }
 
+/* snow, seasonal: the top line becomes a ledge that ends before the window does,
+   so that snowballs have somewhere to fall */
+@media (prefers-reduced-motion: no-preference) {
+  .footer {
+    position: relative;
+    border-top-color: transparent;
+  }
+
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: var(--pad);
+    right: var(--pad);
+    border-top: 1px solid var(--ink);
+  }
+}
+
+/* snow, seasonal: a finger knocks the snow off and still scrolls up and down */
+.footer__grip {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: none;
+  height: 56px;
+  touch-action: pan-y;
+  transform: translateZ(0);
+}
+
+@media (any-pointer: coarse) {
+  .footer__grip {
+    display: block;
+  }
+}
+
 .footer__nav {
   display: flex;
   flex-wrap: wrap;

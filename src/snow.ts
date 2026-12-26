@@ -1,6 +1,9 @@
 // SEASONAL: winter snow over the page and a red hat on the logo. To take it
-// down, delete this file and public/icons/santa-hat.svg, then everything marked
-// "snow, seasonal": two lines in App.tsx, the hat in Header.tsx and layout.css.
+// down, delete this file, drift.ts and public/icons/santa-hat.svg, then
+// everything marked "snow, seasonal": two lines in App.tsx, the hat in
+// Header.tsx, the hat and the ledge of the footer in layout.css.
+
+import { startDrift } from './drift';
 
 // one flake per this many square pixels, and the upper limit
 const AREA = 13000;
@@ -110,6 +113,8 @@ export function startSnow(): () => void {
   // over the page, under the header (z-index 5)
   canvas.style.cssText = 'position:fixed;top:0;left:0;z-index:4;pointer-events:none';
 
+  const footer = document.querySelector<HTMLElement>('.footer');
+  const drift = footer && startDrift(footer);
   const saved = restore();
   let flakes: Flake[] = saved?.flakes ?? [];
   let w = saved?.w ?? 0;
@@ -139,6 +144,7 @@ export function startSnow(): () => void {
     const color = root.dataset.theme === 'dark' ? COLOR.dark : COLOR.light;
     sprites = [0, 1, 2].map((kind) => sprite(kind, color));
     draw();
+    drift?.paint();
   };
 
   const resize = () => {
@@ -172,6 +178,7 @@ export function startSnow(): () => void {
     const moved = window.scrollY - scroll;
     scroll += moved;
     const calm = Math.exp(-1.8 * dt);
+    drift?.step(dt);
 
     for (const f of flakes) {
       const dx = f.x - pointer.x;
@@ -185,7 +192,13 @@ export function startSnow(): () => void {
       f.vx *= calm;
       f.vy *= calm;
       f.x = wrap(f.x + (wind * (0.4 + f.depth) + f.vx) * dt, -30, w + 30);
-      f.y = wrap(f.y + (16 + f.depth * 38 + f.vy) * dt - moved * f.depth * 0.3, -20, h + 20);
+      const y = f.y + (16 + f.depth * 38 + f.vy) * dt - moved * f.depth * 0.3;
+      if (drift?.land(f.x + Math.sin(now * 0.7 + f.phase) * (6 + f.depth * 12), f.y, y)) {
+        f.x = Math.random() * w;
+        f.y = -20;
+      } else {
+        f.y = wrap(y, -20, h + 20);
+      }
     }
     draw();
     raf = requestAnimationFrame(frame);
@@ -200,6 +213,7 @@ export function startSnow(): () => void {
     pointer.x = pointer.y = -1e4;
   };
   const onHide = () => {
+    drift?.save();
     try {
       sessionStorage.setItem(STORE, JSON.stringify({ at: Date.now(), w, h, flakes }));
     } catch {
@@ -224,6 +238,7 @@ export function startSnow(): () => void {
 
   return () => {
     cancelAnimationFrame(raf);
+    drift?.stop();
     theme.disconnect();
     window.removeEventListener('resize', resize);
     window.removeEventListener('pointermove', onPointer);
